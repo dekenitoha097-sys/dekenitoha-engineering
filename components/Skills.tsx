@@ -61,7 +61,7 @@ export default function Skills() {
             return (
               <article
                 key={cat.key}
-                className="skills-card"
+                className={`skills-card skills-card-${cat.key}`}
                 style={{ animationDelay: `${0.15 + i * 0.1}s` }}
               >
                 <div className="skills-card-icon">

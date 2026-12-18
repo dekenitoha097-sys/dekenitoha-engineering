@@ -92,8 +92,8 @@
 
 .sp-category-networks,
 .sp-category-systems { --skill-accent: #22d3ee; }
-.sp-category-cybersecurity,
-.sp-category-tools { --skill-accent: #a78bfa; }
+.sp-category-cybersecurity { --skill-accent: #c084fc; }
+.sp-category-tools { --skill-accent: #818cf8; }
 .sp-category-databases { --skill-accent: #34d399; }
 .sp-category-softskills { --skill-accent: #f472b6; }
 

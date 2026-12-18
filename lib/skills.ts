@@ -11,7 +11,7 @@ export interface PortfolioSkillCategory {
 }
 
 // Keep this catalog aligned with the skills listed in the CV.
-export const portfolioSkillCategories: PortfolioSkillCategory[] = [
+const skillCategories: PortfolioSkillCategory[] = [
   {
     key: "languages",
     skills: [
@@ -107,3 +107,12 @@ export const portfolioSkillCategories: PortfolioSkillCategory[] = [
     ],
   },
 ];
+
+const featuredCategoryOrder = ["cybersecurity", "tools"];
+
+export const portfolioSkillCategories = [...skillCategories].sort((a, b) => {
+  const aOrder = featuredCategoryOrder.indexOf(a.key);
+  const bOrder = featuredCategoryOrder.indexOf(b.key);
+  return (aOrder === -1 ? featuredCategoryOrder.length : aOrder)
+    - (bOrder === -1 ? featuredCategoryOrder.length : bOrder);
+});

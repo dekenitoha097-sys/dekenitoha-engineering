@@ -101,6 +101,29 @@
   opacity: 1;
 }
 
+.skills-card-cybersecurity {
+  border-color: rgba(192, 132, 252, 0.28);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(168, 85, 247, 0.16), transparent 56%),
+    linear-gradient(145deg, rgba(168, 85, 247, 0.055), rgba(255, 255, 255, 0.018));
+}
+
+.skills-card-cybersecurity::before {
+  width: 3.5rem;
+  background: linear-gradient(90deg, #c084fc, #22d3ee);
+  opacity: 0.9;
+}
+
+.skills-card-cybersecurity .skills-card-icon {
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(34, 211, 238, 0.08));
+  border-color: rgba(192, 132, 252, 0.32);
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.12);
+}
+
+.skills-card-cybersecurity .skills-card-title {
+  color: #e9d5ff;
+}
+
 .skills-card-icon {
   display: inline-flex;
   align-items: center;
