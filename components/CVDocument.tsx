@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import { MapPin, Mail, Phone, Github, Linkedin, Globe } from "lucide-react";
+import { MapPin, Mail, Phone, Github, Linkedin, Globe, Shield } from "lucide-react";
 import { trackGithubVisit } from "@/lib/analytics";
 import Image from "next/image";
 import {
@@ -24,7 +24,8 @@ const personalInfo = {
   photo: "/image.png",
   portfolio: "https://dekenitoha-engineering.vercel.app/",
   github: "https://github.com/dekenitoha097-sys/",
-  linkedin: "https://www.linkedin.com/in/toha-dekeni-9b0599356/",
+  linkedin: "https://www.linkedin.com/in/toha-dekeni",
+  tryhackme: "https://tryhackme.com/p/dekenitoha097",
 };
 
 const educations = [
@@ -48,7 +49,7 @@ const educations = [
   },
 ];
 
-const skillGroupOrder: CvSkillGroupKey[] = ["languages", "frameworks", "databases", "api", "tools", "other", "ai"];
+const skillGroupOrder: CvSkillGroupKey[] = ["languages", "frameworks", "databases", "api", "systems", "tools", "devtools", "other", "ai"];
 
 type CVDocumentProps = {
   category: CvCategory;
@@ -123,6 +124,12 @@ export default function CVDocument({ category, cvRef }: CVDocumentProps) {
           <span className="cv-contact-item">
             <Linkedin size={14} />
             {headerOverride.linkedin ?? personalInfo.linkedin}
+          </span>
+          <span className="cv-contact-item">
+            <Shield size={14} />
+            <a href={headerOverride.tryhackme ?? personalInfo.tryhackme} target="_blank" rel="noopener noreferrer">
+              TryHackMe
+            </a>
           </span>
         </div>
       </header>

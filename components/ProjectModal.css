@@ -196,6 +196,22 @@
   font-weight: 600;
 }
 
+.project-modal-tech.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tech-tag-icon {
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+svg.tech-tag-icon {
+  width: 0.95em;
+  height: 0.95em;
+}
+
 /* Sections */
 .project-modal-section {
   margin-bottom: 1.5rem;

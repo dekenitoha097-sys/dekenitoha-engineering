@@ -8,71 +8,90 @@ import type { TranslationKey } from "@/lib/i18n/translations";
 import { ArrowRight, ExternalLink, Github, Download, Eye } from "lucide-react";
 import { useState } from "react";
 import ProjectModal from "./ProjectModal";
+import ProjectTechTag from "./ProjectTechTag";
 import { trackProjectView, trackProjectGithub, trackProjectDemo } from "@/lib/analytics";
+
 
 // =============================================
 // 📋 DONNÉES PROJETS — Modifie / ajoute ici !
 // =============================================
 const projectsList = [
   {
-    id: "metasploitable-pentest",
-    titleFr: "Exploitation Metasploitable – Pentest Complet",
-    titleEn: "Metasploitable Exploitation – Full Pentest",
-    descFr: "Pentest d'une infrastructure complète incluant énumération de services (SSH, FTP, Samba), exploitation de vulnérabilités avec Metasploit, escalade de privilèges et lateral movement. Documentation attaque/défense complète.",
-    descEn: "Full infrastructure pentest including service enumeration (SSH, FTP, Samba), vulnerability exploitation with Metasploit, privilege escalation and lateral movement. Complete attack/defense documentation.",
+    id: "active-directory-lab",
+    titleFr: "Home lab Active Directory",
+    titleEn: "Active Directory Home Lab",
+    descFr: "Montage d'un domaine lab.local avec Windows Server 2022 comme contrôleur de domaine, un client Windows 10 joint au domaine et Kali Linux pour les tests. Configuration d'Active Directory et DNS, comptes utilisateurs, partage SMB et permissions de partage/NTFS. Vérification des services avec Nmap et accès au partage avec smbclient.",
+    descEn: "Built a lab.local domain with Windows Server 2022 as the domain controller, a joined Windows 10 client, and Kali Linux for testing. Configured Active Directory and DNS, user accounts, an SMB share, and share/NTFS permissions. Checked services with Nmap and accessed the share with smbclient.",
     category: "cybersecurity",
-    techs: ["Metasploitable", "Nmap", "Metasploit", "Hydra", "Linux"],
-    images: ["https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop"],
+    techs: ["virt-manager / KVM", "Windows Server 2022", "Active Directory", "DNS", "SMB", "Kali Linux", "Nmap", "smbclient"],
+    images: ["/projects/active_directory1.png", "/projects/active_directory2.png", "/projects/active_directory3.png"],
     github: "",
     demo: "",
     featured: true,
-    featuresFr: ["Énumération de services", "Exploitation Metasploit", "Escalade de privilèges", "Lateral movement"],
-    featuresEn: ["Service enumeration", "Metasploit exploitation", "Privilege escalation", "Lateral movement"]
+    featuresFr: ["Contrôleur de domaine lab.local", "Client Windows 10 joint au domaine", "Partage SMB et permissions NTFS", "Scan Nmap et test d'accès avec smbclient"],
+    featuresEn: ["lab.local domain controller", "Windows 10 client joined to the domain", "SMB share and NTFS permissions", "Nmap scan and access test with smbclient"]
   },
   {
-    id: "burp-web-pentest",
-    titleFr: "Pentest Web – Burp Suite",
-    titleEn: "Web Pentest – Burp Suite",
-    descFr: "Tests de sécurité web basés sur OWASP Top 10 : XSS (Reflected, Stored, DOM), SQL Injection, CSRF, XXE, SSRF, authentication bypass et fuzzing avec exploitation chaînée. Rapport technique complet.",
-    descEn: "Web security testing based on OWASP Top 10: XSS (Reflected, Stored, DOM), SQL Injection, CSRF, XXE, SSRF, authentication bypass and chained exploitation. Complete technical report.",
+    id: "juice-shop-dvwa-lab",
+    titleFr: "Tests web avec Burp Suite, DVWA et Juice Shop",
+    titleEn: "Web Testing with Burp Suite, DVWA, and Juice Shop",
+    descFr: "Installation et configuration de DVWA et OWASP Juice Shop, puis utilisation de Burp Suite pour explorer et tester des failles web en laboratoire : Broken Access Control, CSRF, XSS et injections SQL, dans le cadre du Top 10 OWASP.",
+    descEn: "Installed and configured DVWA and OWASP Juice Shop, then used Burp Suite to explore and test web vulnerabilities in a lab: Broken Access Control, CSRF, XSS, and SQL injection from the OWASP Top 10.",
     category: "cybersecurity",
-    techs: ["Burp Suite", "HTTP/HTTPS", "SQL", "JavaScript", "OWASP"],
-    images: ["https://images.unsplash.com/photo-1516321318423-f06f70a504f9?w=800&h=600&fit=crop"],
+    techs: ["Burp Suite", "DVWA", "OWASP Juice Shop", "OWASP Top 10", "Broken Access Control", "CSRF", "XSS", "Injections SQL"],
+    images: ["/projects/test_web_juice_price.png", "/projects/test_web_dvwa.png"],
     github: "",
     demo: "",
     featured: true,
-    featuresFr: ["Injection SQL", "XSS Stored/Reflected", "CSRF & XXE", "Authentication bypass"],
-    featuresEn: ["SQL Injection", "XSS Stored/Reflected", "CSRF & XXE", "Authentication bypass"]
+    featuresFr: ["Installation et configuration de DVWA et Juice Shop", "Interception et analyse des requêtes avec Burp Suite", "Exploration de Broken Access Control, CSRF, XSS et injections SQL"],
+    featuresEn: ["Installed and configured DVWA and Juice Shop", "Intercepted and analyzed requests with Burp Suite", "Explored Broken Access Control, CSRF, XSS, and SQL injection"]
   },
   {
-    id: "nginx-hardening",
-    titleFr: "Sécurisation Serveur Nginx/Apache2",
-    titleEn: "Nginx/Apache2 Server Hardening",
-    descFr: "Hardening serveur en environnement de production : configuration SSL/TLS, gestion SSH sécurisée, firewall (iptables), WAF et fail2ban, monitoring et logs. Sécurité complète du serveur.",
-    descEn: "Production server hardening: SSL/TLS configuration, secure SSH management, firewall (iptables), WAF and fail2ban, monitoring and logs. Complete server security.",
+    id: "metasploitable2-ftp-pentest",
+    titleFr: "Test FTP sur Metasploitable 2",
+    titleEn: "FTP Test on Metasploitable 2",
+    descFr: "Test de pénétration réalisé dans un laboratoire pédagogique isolé : découverte des services avec Nmap, accès FTP anonyme, identification de vsFTPd 2.3.4 vulnérable (CVE-2011-2523) et exploitation avec Metasploit. L'exploitation a permis d'obtenir un accès root.",
+    descEn: "Penetration test in an isolated educational lab: discovered services with Nmap, tested anonymous FTP access, identified vulnerable vsFTPd 2.3.4 (CVE-2011-2523), and exploited it with Metasploit. The exploit provided root access.",
     category: "cybersecurity",
-    techs: ["Nginx", "Apache2", "SSL/TLS", "iptables", "fail2ban", "Linux"],
-    images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop"],
+    techs: ["Metasploitable 2", "Nmap", "FTP", "vsFTPd 2.3.4", "Metasploit", "CVE-2011-2523"],
+    images: ["/projects/ftp_metasploitable.png", "/projects/ftp_metasploitable2.png"],
     github: "",
-    demo: "",
-    featured: false,
-    featuresFr: ["SSL/TLS Configuration", "SSH fort", "Firewall iptables", "WAF & fail2ban"],
-    featuresEn: ["SSL/TLS Configuration", "Strong SSH", "iptables Firewall", "WAF & fail2ban"]
+    demo: "https://lnkd.in/e66HW5SD",
+    featured: true,
+    featuresFr: ["Accès FTP anonyme observé", "Service vulnérable identifié", "Exploitation via Metasploit en laboratoire"],
+    featuresEn: ["Anonymous FTP access identified", "Vulnerable service identified", "Metasploit exploitation in a lab"],
+    resultsFr: ["Accès root obtenu dans le laboratoire"],
+    resultsEn: ["Root access obtained in the lab"]
   },
   {
-    id: "ctf-challenges",
-    titleFr: "Résolution CTF – TryHackMe & picoCTF",
-    titleEn: "CTF Challenges – TryHackMe & picoCTF",
-    descFr: "Résolution de challenges en cybersécurité : énumération, exploitation, escalade de privilèges, reverse engineering, cryptographie et forensique. Plus de 50 challenges complétés avec documentation.",
-    descEn: "Cybersecurity challenge resolution: enumeration, exploitation, privilege escalation, reverse engineering, cryptography and forensics. 50+ challenges completed with documentation.",
-    category: "cybersecurity",
-    techs: ["TryHackMe", "picoCTF", "Linux", "Reverse Engineering", "Cryptography"],
-    images: ["https://images.unsplash.com/photo-1516321318423-f06f70a504f9?w=800&h=600&fit=crop"],
+    id: "linux-network-services-lab",
+    titleFr: "Configuration de services réseau sous Linux",
+    titleEn: "Linux Network Services Configuration",
+    descFr: "Configuration et découverte de services FTP et SMB ainsi que des serveurs web Apache2 et Nginx dans un environnement Linux virtualisé.",
+    descEn: "Configured and explored FTP and SMB services, along with Apache2 and Nginx web servers, in a virtualized Linux environment.",
+    category: "tools",
+    techs: ["Linux", "FTP", "SMB", "Apache2", "Nginx", "Virtualisation"],
+    images: ["/projects/linux-network-services.svg"],
     github: "",
     demo: "",
-    featured: false,
-    featuresFr: ["Énumération avancée", "Reverse Engineering", "Cryptographie", "Forensique"],
-    featuresEn: ["Advanced enumeration", "Reverse Engineering", "Cryptography", "Forensics"]
+    featured: true,
+    featuresFr: ["Configuration de services FTP et SMB", "Configuration de serveurs Apache2 et Nginx", "Pratique en environnement virtualisé"],
+    featuresEn: ["Configured FTP and SMB services", "Configured Apache2 and Nginx servers", "Practiced in a virtualized environment"]
+  },
+  {
+    id: "ctf-practice",
+    titleFr: "Résolution de challenges CTF",
+    titleEn: "CTF Challenge Practice",
+    descFr: "Résolution de challenges pratiques sur TryHackMe et CyLab Security Academy, anciennement picoCTF.",
+    descEn: "Solved hands-on cybersecurity challenges on TryHackMe and CyLab Security Academy, formerly picoCTF.",
+    category: "cybersecurity",
+    techs: ["TryHackMe", "CyLab Security Academy", "Linux", "CTF"],
+    images: ["/projects/ctf_tryhackme.png"],
+    github: "",
+    demo: "",
+    featured: true,
+    featuresFr: ["Exercices pratiques de cybersécurité", "Résolution de challenges sur plusieurs plateformes"],
+    featuresEn: ["Hands-on cybersecurity exercises", "Solved challenges across multiple platforms"]
   },
   {
     id: "breakout_game",
@@ -128,7 +147,7 @@ const projectsList = [
     descEn: "Analytics dashboard with advanced data visualization, interactive charts and real-time updates. Designed to provide clear insights thanks to a performant front-end architecture and effective server-side data flow management.",
     category: "web",
     techs: ["React", "D3.js", "Node.js"],
-    images: ["d1.png", "d2.png", "d3.png"],
+    images: ["/projects/dashboard.png"],
     github: "https://github.com/dekenitoha097-sys/deke.dashboard.com",
     demo: "https://deke-dashboard-com.vercel.app/",
     featured: true,
@@ -318,7 +337,7 @@ export default function Projects() {
                   </p>
                   <div className="project-card-techs">
                     {project.techs.slice(0, 4).map((tech) => (
-                      <span key={tech} className="project-tag">{tech}</span>
+                      <ProjectTechTag key={tech} tech={tech} className="project-tag" />
                     ))}
                     {project.techs.length > 4 && (
                       <span className="project-tag">+{project.techs.length - 4}</span>
@@ -356,7 +375,9 @@ export default function Projects() {
                         onClick={() => trackProjectDemo(project.id, project.titleFr || project.titleEn)}
                       >
                         <ExternalLink size={15} />
-                        {t("projects.viewDemo" as TranslationKey)}
+                        {project.id === "metasploitable2-ftp-pentest"
+                          ? locale === "fr" ? "Lire le rapport" : "Read the report"
+                          : t("projects.viewDemo" as TranslationKey)}
                       </a>
                     )}
                     {project.category === "games" && project.download && (

@@ -9,6 +9,7 @@ const timelineItems = [
   { id: 1, icon: GraduationCap },
   { id: 2, icon: GraduationCap },
   { id: 3, icon: GraduationCap },
+  { id: 4, icon: GraduationCap },
 ];
 
 export default function Timeline() {

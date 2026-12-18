@@ -106,6 +106,28 @@
   gap: 1.25rem;
 }
 
+.sp-show-more {
+  margin-top: 1rem;
+  border: 0;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: #7dd3fc;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sp-show-more:hover {
+  color: #c4b5fd;
+  text-decoration: underline;
+}
+
+.sp-show-more:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
 /* --- Skill Card --- */
 .sp-skill-card {
   background: var(--glass-bg, rgba(255, 255, 255, 0.03));

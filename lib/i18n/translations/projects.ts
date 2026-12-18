@@ -3,44 +3,23 @@
 const projects = {
   fr: {
     // --- Section Homepage ---
-    "projects.eyebrow": "MES PROJETS CYBER",
-    "projects.title": "Projets de",
-    "projects.titleHighlight": "Cybersécurité",
+    "projects.eyebrow": "MES PROJETS",
+    "projects.title": "Tous mes",
+    "projects.titleHighlight": "projets",
     "projects.description":
-      "Portfolio de projets cyber : pentest, exploitation responsable, sécurisation et analyses forensiques. Chaque projet est une étude de cas pratique en sécurité offensive et défensive.",
-    "projects.seeMore": "Voir tous les projets cyber",
+      "Projets personnels et académiques en programmation, systèmes, réseaux et cybersécurité.",
+    "projects.seeMore": "Voir tous mes projets",
 
     // --- Page detaillee ---
-    "projectsPage.eyebrow": "PORTFOLIO CYBER",
-    "projectsPage.title": "Tous Mes Projets",
-    "projectsPage.titleHighlight": "Cybersécurité",
+    "projectsPage.eyebrow": "MES PROJETS",
+    "projectsPage.title": "Tous mes",
+    "projectsPage.titleHighlight": "projets",
     "projectsPage.intro":
-      "Découvrez l'ensemble de mon expérience cyber: tests de pénétration, exploitation responsable, sécurisation d'infrastructure et forensique. Filtrez par domaine pour explorer ma specialisation.",
-    "projectsPage.stats.projects": "Projets Cyber",
-    "projectsPage.stats.techs": "Outils & Techniques",
-    "projectsPage.stats.domains": "Domaines",
+      "Projets personnels et académiques en programmation, systèmes, réseaux et cybersécurité.",
+    "projectsPage.stats.projects": "Projets",
+    "projectsPage.stats.techs": "Technologies",
 
-    // --- Filtres par domaine ---
-    "projectsPage.filter.all": "Tous",
-    "projectsPage.filter.web": "Pentest Web",
-    "projectsPage.filter.ai": "Réseaux & Systèmes",
-    "projectsPage.filter.tools": "Outils & Exploitation",
-    "projectsPage.filter.academic": "CTF & Challenges",
-    "projectsPage.filter.games": "Autres",
-
-    // --- Filtres par langage ---
-    "projectsPage.langFilter.all": "Tous",
-    "projectsPage.langFilter.typescript": "Sécurité Web",
-    "projectsPage.langFilter.python": "Python Scripting",
-    "projectsPage.langFilter.rust": "Rust Security",
-    "projectsPage.langFilter.cpp": "C++ Tools",
-    "projectsPage.langFilter.javascript": "JavaScript",
-
-    // --- Labels ---
-    "projectsPage.domainLabel": "Domaine",
-    "projectsPage.langLabel": "Langage/Outil",
-    "projectsPage.noResults": "De nouveaux projets cyber seront bient\u00f4t disponibles. Restez à l'\u00e9coute !",
-    "projectsPage.featured": "En vedette",
+    "projectsPage.noResults": "Aucun projet à afficher.",
     "projects.viewCode": "Code source",
     "projects.viewDemo": "Voir le site",
     "projects.viewDetails": "Voir détails",
@@ -49,44 +28,23 @@ const projects = {
   },
   en: {
     // --- Section Homepage ---
-    "projects.eyebrow": "MY CYBER PROJECTS",
-    "projects.title": "Cybersecurity",
-    "projects.titleHighlight": "Projects",
+    "projects.eyebrow": "MY PROJECTS",
+    "projects.title": "All my",
+    "projects.titleHighlight": "projects",
     "projects.description":
-      "Cybersecurity portfolio: penetration testing, responsible exploitation, hardening and forensic analysis. Each project is a practical case study in offensive and defensive security.",
-    "projects.seeMore": "View all cyber projects",
+      "Personal and academic projects in programming, systems, networking, and cybersecurity.",
+    "projects.seeMore": "View all my projects",
 
     // --- Page detaillee ---
-    "projectsPage.eyebrow": "CYBER PORTFOLIO",
-    "projectsPage.title": "All My",
-    "projectsPage.titleHighlight": "Cyber Projects",
+    "projectsPage.eyebrow": "MY PROJECTS",
+    "projectsPage.title": "All my",
+    "projectsPage.titleHighlight": "projects",
     "projectsPage.intro":
-      "Explore my complete cyber experience: penetration testing, responsible exploitation, infrastructure hardening, and forensics. Filter by domain to explore my specialization.",
-    "projectsPage.stats.projects": "Cyber Projects",
-    "projectsPage.stats.techs": "Tools & Techniques",
-    "projectsPage.stats.domains": "Domains",
+      "Personal and academic projects in programming, systems, networking, and cybersecurity.",
+    "projectsPage.stats.projects": "Projects",
+    "projectsPage.stats.techs": "Technologies",
 
-    // --- Filtres par domaine ---
-    "projectsPage.filter.all": "All",
-    "projectsPage.filter.web": "Web Pentest",
-    "projectsPage.filter.ai": "Networks & Systems",
-    "projectsPage.filter.tools": "Tools & Exploitation",
-    "projectsPage.filter.academic": "CTF & Challenges",
-    "projectsPage.filter.games": "Other",
-
-    // --- Filtres par langage ---
-    "projectsPage.langFilter.all": "All",
-    "projectsPage.langFilter.typescript": "Web Security",
-    "projectsPage.langFilter.python": "Python Scripting",
-    "projectsPage.langFilter.rust": "Rust Security",
-    "projectsPage.langFilter.cpp": "C++ Tools",
-    "projectsPage.langFilter.javascript": "JavaScript",
-
-    // --- Labels ---
-    "projectsPage.domainLabel": "Domain",
-    "projectsPage.langLabel": "Language/Tool",
-    "projectsPage.noResults": "New cyber projects will be available soon. Stay tuned!",
-    "projectsPage.featured": "Featured",
+    "projectsPage.noResults": "No projects to display.",
     "projects.viewCode": "Source code",
     "projects.viewDemo": "View site",
     "projects.viewDetails": "View details",

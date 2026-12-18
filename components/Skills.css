@@ -129,6 +129,34 @@
   color: var(--text-main, #fff);
 }
 
+.skills-expand-btn,
+.techstack-expand-btn,
+.sp-show-more {
+  align-self: flex-start;
+  border: 0;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: #7dd3fc;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skills-expand-btn:hover,
+.techstack-expand-btn:hover,
+.sp-show-more:hover {
+  color: #c4b5fd;
+  text-decoration: underline;
+}
+
+.skills-expand-btn:focus-visible,
+.techstack-expand-btn:focus-visible,
+.sp-show-more:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
 /* --- CTA --- */
 .skills-cta-wrapper {
   text-align: center;

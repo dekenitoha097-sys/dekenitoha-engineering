@@ -7,6 +7,7 @@ import Link from "next/link";
 import {
   Github,
   Linkedin,
+  Shield,
   Mail,
   Heart,
   Coffee,
@@ -51,7 +52,12 @@ export default function Footer() {
     {
       icon: <Linkedin size={18} />,
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/toha-dekeni-9b0599356/",
+      href: "https://www.linkedin.com/in/toha-dekeni",
+    },
+    {
+      icon: <Shield size={18} />,
+      label: "TryHackMe",
+      href: "https://tryhackme.com/p/dekenitoha097",
     },
     {
       icon: <Mail size={18} />,

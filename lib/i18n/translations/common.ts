@@ -16,6 +16,7 @@ const common = {
 
     "social.github": "GitHub",
     "social.linkedin": "LinkedIn",
+    "social.tryhackme": "TryHackMe",
     "social.email": "Email",
     "social.cv": "Curriculum",
   },
@@ -34,6 +35,7 @@ const common = {
 
     "social.github": "GitHub",
     "social.linkedin": "LinkedIn",
+    "social.tryhackme": "TryHackMe",
     "social.email": "Email",
     "social.cv": "Resume",
   },

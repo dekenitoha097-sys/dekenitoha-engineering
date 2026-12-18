@@ -10,6 +10,27 @@ import "./certifications-page.css";
 // Données des certificats
 const certsList = [
   {
+    id: 6,
+    image: "/courcera-certificats/oracle_sql_basique.png",
+    link: "https://coursera.org/share/c012d2a11daaf2ecc28ebb5481a2bb59",
+    platform: "Coursera",
+    color: "#f97316",
+  },
+  {
+    id: 7,
+    image: "/courcera-certificats/les_base_de_oracle_database.png",
+    link: "https://coursera.org/share/65c8696bf7706a3f84f6dc3ddf22011c",
+    platform: "Coursera",
+    color: "#ef4444",
+  },
+  {
+    id: 8,
+    image: "/courcera-certificats/introduction_cybersecurite_et_cuberattaque.png",
+    link: "https://coursera.org/share/f5c648dad87f30855942cd40d50afc0a",
+    platform: "Coursera",
+    color: "#2563eb",
+  },
+  {
     id: 1,
     image: "/courcera-certificats/developpement_web.png",
     link: "https://www.coursera.org/account/accomplishments/verify/KZYXSW93VCLW",

@@ -4,38 +4,37 @@ import "./Skills.css";
 import Link from "next/link";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  BrainCircuit,
+  Code2,
+  Database,
+  Network,
+  Server,
+  ShieldCheck,
+  Users,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import { useState } from "react";
+import { portfolioSkillCategories } from "@/lib/skills";
 
-const categories = [
-  {
-    key: "software",
-    icon: "devicon-c-plain",
-    techs: ["C", "C++", "Python", "TypeScript", "Rust", "Java"],
-  },
-  {
-    key: "web",
-    icon: "devicon-react-original",
-    techs: ["React", "Next.js", "Node.js", "Tailwind CSS", "HTML / CSS"],
-  },
-  {
-    key: "ai",
-    icon: "devicon-python-plain",
-    techs: ["Machine Learning", "Scikit-learn", "NumPy", "Pandas", "Matplotlib"],
-  },
-  {
-    key: "db",
-    icon: "devicon-postgresql-plain",
-    techs: ["PostgreSQL", "MySQL", "SQL"],
-  },
-  {
-    key: "tools",
-    icon: "devicon-git-plain",
-    techs: ["Git", "Docker", "Linux", "VS Code"],
-  },
-];
+const categoryIcons: Record<string, { devicon?: string; Icon?: LucideIcon }> = {
+  languages: { devicon: "devicon-cplusplus-plain colored" },
+  frameworks: { Icon: Code2 },
+  networks: { Icon: Network },
+  systems: { devicon: "devicon-windows8-plain colored" },
+  databases: { devicon: "devicon-mysql-plain colored", Icon: Database },
+  cybersecurity: { Icon: ShieldCheck },
+  tools: { Icon: Wrench },
+  devtools: { Icon: Wrench },
+  ai: { Icon: BrainCircuit },
+  softskills: { Icon: Users },
+};
 
 export default function Skills() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
 
   return (
     <section className="skills" id="skills" aria-labelledby="skills-heading">
@@ -56,27 +55,47 @@ export default function Skills() {
         </header>
 
         <div className="skills-grid">
-          {categories.map((cat, i) => (
-            <article
-              key={cat.key}
-              className="skills-card"
-              style={{ animationDelay: `${0.15 + i * 0.1}s` }}
-            >
-              <div className="skills-card-icon">
-                <i className={`${cat.icon} colored`} />
-              </div>
-              <h3 className="skills-card-title">
-                {t(`skills.cat.${cat.key}` as TranslationKey)}
-              </h3>
-              <div className="skills-card-techs">
-                {cat.techs.map((tech) => (
-                  <span key={tech} className="skills-tag">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
+          {portfolioSkillCategories.map((cat, i) => {
+            const categoryIcon = categoryIcons[cat.key];
+            const Icon = categoryIcon.Icon;
+            return (
+              <article
+                key={cat.key}
+                className="skills-card"
+                style={{ animationDelay: `${0.15 + i * 0.1}s` }}
+              >
+                <div className="skills-card-icon">
+                  {categoryIcon.devicon ? (
+                    <i className={categoryIcon.devicon} aria-hidden="true" />
+                  ) : Icon ? (
+                    <Icon size={24} aria-hidden="true" />
+                  ) : (
+                    <Server size={24} aria-hidden="true" />
+                  )}
+                </div>
+                <h3 className="skills-card-title">
+                  {t(`skills.cat.${cat.key}` as TranslationKey)}
+                </h3>
+                <div className="skills-card-techs">
+                  {(expandedCategories[cat.key] ? cat.skills : cat.skills.slice(0, 6)).map((skill) => (
+                    <span key={skill.name} className="skills-tag">
+                      {locale === "en" ? skill.nameEn ?? skill.name : skill.name}
+                    </span>
+                  ))}
+                </div>
+                {cat.skills.length > 6 && (
+                  <button
+                    type="button"
+                    className="skills-expand-btn"
+                    aria-expanded={Boolean(expandedCategories[cat.key])}
+                    onClick={() => setExpandedCategories((current) => ({ ...current, [cat.key]: !current[cat.key] }))}
+                  >
+                    {t(expandedCategories[cat.key] ? "skills.showLess" as TranslationKey : "skills.showAll" as TranslationKey)}
+                  </button>
+                )}
+              </article>
+            );
+          })}
         </div>
 
         <div className="skills-cta-wrapper">

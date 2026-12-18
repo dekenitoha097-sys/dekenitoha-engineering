@@ -3,9 +3,11 @@
 import "./Hero.css";
 import Image from "next/image";
 import Link from "next/link";
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
+import { Github, Linkedin, Mail, FileText, Shield } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import { portfolioSkillCategories } from "@/lib/skills";
 
 interface SocialItem {
   nameKey: TranslationKey;
@@ -16,13 +18,43 @@ interface SocialItem {
 
 const SOCIAL_LINKS: ReadonlyArray<SocialItem> = [
   { nameKey: "social.github", href: "https://github.com/dekenitoha097-sys", isExternal: true, icon: <Github size={18} /> },
-  { nameKey: "social.linkedin", href: "https://www.linkedin.com/in/toha-dekeni-9b0599356/", isExternal: true, icon: <Linkedin size={18} /> },
+  { nameKey: "social.linkedin", href: "https://www.linkedin.com/in/toha-dekeni", isExternal: true, icon: <Linkedin size={18} /> },
+  { nameKey: "social.tryhackme", href: "https://tryhackme.com/p/dekenitoha097", isExternal: true, icon: <Shield size={18} /> },
   { nameKey: "social.email", href: "mailto:dekenitoha097@gmail.com", isExternal: true, icon: <Mail size={18} /> },
   { nameKey: "social.cv", href: "/cv", icon: <FileText size={18} /> },
 ];
 
+const featuredOrbitSkillNames = [
+  "Kali Linux",
+  "Nmap",
+  "Wireshark",
+  "Burp Suite",
+  "Metasploit",
+  "FTP",
+  "Python",
+  "TypeScript",
+  "C/C++",
+  "React",
+  "PostgreSQL",
+];
+
+const orbitSkills = portfolioSkillCategories
+  .flatMap((category) => category.skills)
+  .filter((skill) => skill.devicon || skill.iconSrc || featuredOrbitSkillNames.includes(skill.name))
+  .sort((a, b) => {
+    const aPriority = featuredOrbitSkillNames.indexOf(a.name);
+    const bPriority = featuredOrbitSkillNames.indexOf(b.name);
+    return (aPriority === -1 ? Infinity : aPriority) - (bPriority === -1 ? Infinity : bPriority);
+  });
+
 export default function Hero() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const [orbitPage, setOrbitPage] = useState(0);
+  const orbitPageSize = featuredOrbitSkillNames.length;
+  const visibleOrbitSkills = orbitSkills.slice(
+    orbitPage * orbitPageSize,
+    (orbitPage + 1) * orbitPageSize,
+  );
 
   return (
     <section className="hero" id="hero" aria-labelledby="hero-heading">
@@ -46,13 +78,15 @@ export default function Hero() {
                   href={href}
                   className="social-link"
                   aria-label={t(nameKey)}
-                  title={t(nameKey)}
                   {...(isExternal && {
                     target: "_blank",
                     rel: "noopener noreferrer",
                   })}
                 >
-                  {icon}
+                  {nameKey === "social.tryhackme" ? (
+                    <img src="/tryhackme-logo.svg" alt="" className="social-tryhackme-logo" aria-hidden="true" />
+                  ) : icon}
+                  <span className="social-tooltip" aria-hidden="true">{t(nameKey)}</span>
                 </a>
               </li>
             ))}
@@ -67,37 +101,42 @@ export default function Hero() {
             {t("hero.cta.projects")}
           </Link>
         </div>
+
       </div>
 
-      <div className="hero-visual" aria-hidden="true">
+      <div className="hero-visual">
         <div className="orbit-wrapper">
           <div className="orbit-ring"></div>
 
-          {[
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", alt: "React" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", alt: "Next.js" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg", alt: "TypeScript" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", alt: "Python" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg", alt: "Tailwind" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", alt: "Node.js" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg", alt: "Git" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg", alt: "Python" },
-            { src: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg", alt: "C++" },
-          ].map((tech, i) => (
-            <div
-              key={tech.alt as string}
-              className="orbit-icon"
-              style={{ "--i": i, "--total": 8 } as React.CSSProperties}
-            >
-              <div className="orbit-icon-inner">
-                <img src={tech.src} alt={tech.alt} width={26} height={26} />
+          {visibleOrbitSkills.map((tech, i) => {
+            const techName = locale === "en" ? tech.nameEn ?? tech.name : tech.name;
+            return (
+              <div
+                key={tech.name}
+                className="orbit-icon"
+                role="img"
+                tabIndex={0}
+                aria-label={techName}
+                title={techName}
+                style={{ "--i": i, "--total": visibleOrbitSkills.length } as React.CSSProperties}
+              >
+                <div className="orbit-icon-inner">
+                  {tech.iconSrc ? (
+                    <img src={tech.iconSrc} alt="" className="orbit-tool-icon" aria-hidden="true" />
+                  ) : tech.devicon ? (
+                    <i className={`orbit-devicon ${tech.devicon}`} aria-hidden="true" />
+                  ) : (
+                    <span className="orbit-text-icon" aria-hidden="true">{tech.name}</span>
+                  )}
+                </div>
+                <span className="orbit-tooltip" aria-hidden="true">{techName}</span>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           <div className="portrait-frame">
             <Image
-              src="/toha1.png"
+              src="/image copy.png"
               alt="Portrait de DEKENI Toha"
               fill
               sizes="(max-width: 992px) 100vw, 420px"
@@ -105,6 +144,25 @@ export default function Hero() {
               priority
             />
             <span className="status-badge">{t("hero.badge")}</span>
+            <button
+              type="button"
+              className="orbit-switch"
+              onClick={() => setOrbitPage((page) => (page === 0 ? 1 : 0))}
+              aria-label={t(orbitPage === 0 ? "hero.techs.toggle" : "hero.techs.back")}
+              title={t(orbitPage === 0 ? "hero.techs.toggle" : "hero.techs.back")}
+            >
+              <svg className="dice-mark" viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M14 5.5h18.2a4.3 4.3 0 0 1 4.3 4.3V29L23.7 42.5 8.8 33.2a4.3 4.3 0 0 1-2-3.7V13.3L14 5.5Z" fill="#fff" stroke="#111827" strokeWidth="2.5" strokeLinejoin="round" />
+                <path d="M36.5 29 23.7 42.5V23.8L36.5 9.8V29Z" fill="#e5e7eb" stroke="#111827" strokeWidth="2.5" strokeLinejoin="round" />
+                <path d="M6.8 13.3 23.7 23.8 36.5 9.8" fill="none" stroke="#111827" strokeWidth="2.5" strokeLinejoin="round" />
+                <circle cx="14" cy="15" r="2.1" fill="#111827" />
+                <circle cx="18.5" cy="21.2" r="2.1" fill="#111827" />
+                <circle cx="12" cy="28" r="2.1" fill="#111827" />
+                <circle cx="29.5" cy="15" r="2.1" fill="#111827" />
+                <circle cx="31" cy="24" r="2.1" fill="#111827" />
+                <circle cx="24.2" cy="32" r="2.1" fill="#111827" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>

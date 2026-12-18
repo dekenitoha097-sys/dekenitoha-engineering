@@ -4,8 +4,9 @@ import Header from "@/components/Header";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import type { BlogMeta } from "@/lib/blog";
-import { Clock, Calendar, ArrowRight, BookOpen, Hash } from "lucide-react";
+import { Clock, Calendar, ArrowRight, BookOpen, Hash, Search } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import "./blogs-page.css";
 
 interface Props {
@@ -14,9 +15,20 @@ interface Props {
 
 export default function BlogsPageClient({ posts }: Props) {
   const { t, locale } = useTranslation();
+  const [searchQuery, setSearchQuery] = useState("");
 
   const totalPosts = posts.length;
   const allTags = [...new Set(posts.flatMap((p) => p.tags))];
+  const normalizedQuery = searchQuery.trim().toLocaleLowerCase(locale === "fr" ? "fr-FR" : "en-US");
+  const filteredPosts = normalizedQuery
+    ? posts.filter((post) => [
+        post.title,
+        post.titleEn,
+        post.excerpt,
+        post.excerptEn,
+        ...post.tags,
+      ].join(" ").toLocaleLowerCase(locale === "fr" ? "fr-FR" : "en-US").includes(normalizedQuery))
+    : posts;
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
@@ -39,48 +51,73 @@ export default function BlogsPageClient({ posts }: Props) {
           <div className="bp-hero-orb bp-orb-3" />
 
           <div className="bp-hero-container">
-            <span className="eyebrow">
-              {t("blogsPage.eyebrow" as TranslationKey)}
-            </span>
-            <h1 className="bp-hero-title">
-              {t("blogsPage.title" as TranslationKey)}{" "}
-              <span className="bp-hero-highlight">
-                {t("blogsPage.titleHighlight" as TranslationKey)}
+            <div className="bp-hero-content">
+              <span className="eyebrow">
+                {t("blogsPage.eyebrow" as TranslationKey)}
               </span>
-            </h1>
-            <p className="bp-hero-intro">
-              {t("blogsPage.intro" as TranslationKey)}
-            </p>
+              <h1 className="bp-hero-title">
+                {t("blogsPage.title" as TranslationKey)}{" "}
+                <span className="bp-hero-highlight">
+                  {t("blogsPage.titleHighlight" as TranslationKey)}
+                </span>
+              </h1>
+              <p className="bp-hero-intro">
+                {t("blogsPage.intro" as TranslationKey)}
+              </p>
 
-            {/* Stats */}
-            <div className="bp-stats-row">
-              <div className="bp-stat">
-                <span className="bp-stat-value">{totalPosts}</span>
-                <span className="bp-stat-label">
-                  {t("blogsPage.stats.articles" as TranslationKey)}
-                </span>
+              {/* Stats */}
+              <div className="bp-stats-row">
+                <div className="bp-stat">
+                  <span className="bp-stat-value">{totalPosts}</span>
+                  <span className="bp-stat-label">
+                    {t("blogsPage.stats.articles" as TranslationKey)}
+                  </span>
+                </div>
+                <div className="bp-stat-divider" />
+                <div className="bp-stat">
+                  <span className="bp-stat-value">{allTags.length}</span>
+                  <span className="bp-stat-label">
+                    {t("blogsPage.stats.topics" as TranslationKey)}
+                  </span>
+                </div>
               </div>
-              <div className="bp-stat-divider" />
-              <div className="bp-stat">
-                <span className="bp-stat-value">{allTags.length}</span>
-                <span className="bp-stat-label">
-                  {t("blogsPage.stats.topics" as TranslationKey)}
-                </span>
-              </div>
+            </div>
+            <div className="bp-hero-portrait-wrap">
+              <img
+                className="bp-hero-portrait"
+                src="/image copy.png"
+                alt={locale === "fr" ? "Portrait de Toha DEKENI" : "Portrait of Toha DEKENI"}
+              />
+              <span className="bp-portrait-glow" aria-hidden="true" />
             </div>
           </div>
         </section>
 
         {/* ── Articles Grid ── */}
         <div className="bp-grid-section">
+          <label className="bp-search">
+            <Search size={19} aria-hidden="true" />
+            <span className="sr-only">{t("blogsPage.searchLabel" as TranslationKey)}</span>
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={t("blogsPage.searchPlaceholder" as TranslationKey)}
+            />
+          </label>
           {posts.length === 0 ? (
             <div className="bp-no-articles">
               <BookOpen size={48} />
               <p>{t("blogsPage.noArticles" as TranslationKey)}</p>
             </div>
+          ) : filteredPosts.length === 0 ? (
+            <div className="bp-no-articles" aria-live="polite">
+              <Search size={42} />
+              <p>{t("blogsPage.noSearchResults" as TranslationKey)}</p>
+            </div>
           ) : (
             <div className="bp-grid">
-              {posts.map((post, idx) => (
+              {filteredPosts.map((post, idx) => (
                 <Link
                   key={post.slug}
                   href={`/blogs/${post.slug}`}

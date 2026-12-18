@@ -23,7 +23,7 @@ export interface CvProject {
   techs: string[];
 }
 
-export type CvSkillGroupKey = "languages" | "frameworks" | "databases" | "api" | "tools" | "other" | "ai";
+export type CvSkillGroupKey = "languages" | "frameworks" | "databases" | "api" | "systems" | "tools" | "devtools" | "other" | "ai";
 export type CvSkillGroups = Record<CvSkillGroupKey, string[]>;
 
 export type CvHeaderOverride = Partial<{
@@ -35,6 +35,7 @@ export type CvHeaderOverride = Partial<{
   portfolio: string;
   github: string;
   linkedin: string;
+  tryhackme: string;
 }>;
 
 const ENABLE_CV_VARIANTS = true;
@@ -43,7 +44,9 @@ const emptySkills: CvSkillGroups = {
   frameworks: [],
   databases: [],
   api: [],
+  systems: [],
   tools: [],
+  devtools: [],
   other: [],
   ai: [],
 };
@@ -135,21 +138,23 @@ const experienceNode: CvExperience = {
 };
 
 const experienceCyber: CvExperience = {
-  period: { fr: "2024 - Présent", en: "2024 - Present" },
-  role: { fr: "Étudiant en Cybersécurité - Pentest & Exploitation Offensive", en: "Cybersecurity Student - Pentest & Offensive Security" },
-  company: { fr: "Auto-formation intensives & projets pratiques", en: "Intensive self-training & hands-on projects" },
+  period: { fr: "Juin – Août 2026", en: "June – August 2026" },
+  role: { fr: "Stagiaire – Développement IoT et robotique", en: "Intern – IoT and Robotics Development" },
+  company: { fr: "H-FAB, laboratoire de HESTIM", en: "H-FAB, HESTIM laboratory" },
   tasks: {
     fr: [
-      "Pentest infrastructure: Nmap, Metasploit, exploitations SSH/FTP/SMB, escalade de privilèges, lateral movement",
-      "Sécurité web: Burp Suite (XSS, SQLi, CSRF, XXE, SSRF, auth bypass), OWASP Top 10, fuzzing et exploitation chaînée",
-      "Hardening serveur: Nginx/Apache2, SSL/TLS, SSH keys, firewall iptables, WAF, fail2ban, monitoring logs",
-      "Résolution CTF (TryHackMe, picoCTF): énumération, exploitation, escalade, reverse engineering, cryptographie, forensique",
+      "Conception d'une flotte de deux robots autonomes basés sur ESP32",
+      "Mise en place de la communication entre les robots et le serveur via MQTT",
+      "Développement d'un serveur de dispatch pour gérer les commandes et les échanges entre composants",
+      "Réalisation d'une interface web de supervision et de gestion de la flotte",
+      "Prise en compte de la sécurité dans l'architecture du système",
     ],
     en: [
-      "Infrastructure penetration: Nmap, Metasploit, SSH/FTP/SMB exploitation, privilege escalation, lateral movement",
-      "Web security: Burp Suite (XSS, SQLi, CSRF, XXE, SSRF, auth bypass), OWASP Top 10, fuzzing & chained exploitation",
-      "Server hardening: Nginx/Apache2, SSL/TLS, SSH keys, iptables firewall, WAF, fail2ban, log monitoring",
-      "CTF solving (TryHackMe, picoCTF): enumeration, exploitation, escalation, reverse engineering, cryptography, forensics",
+      "Designed a fleet of two autonomous ESP32-based robots",
+      "Set up robot-to-server communication using MQTT",
+      "Developed a dispatch server to manage commands and communication between components",
+      "Built a web interface to monitor and manage the fleet",
+      "Considered security in the system architecture",
     ],
   },
 };
@@ -264,41 +269,49 @@ const nodeProjects: CvProject[] = [
 
 const cyberProjects: CvProject[] = [
   {
-    title: { fr: "Exploitation Metasploitable - Pentest Complet", en: "Metasploitable Exploitation - Full Pentest" },
+    title: { fr: "Home lab Active Directory", en: "Active Directory Home Lab" },
     description: {
-      fr: "Pentest infrastructure complète: énumération services (SSH, FTP, Samba), exploitation vulnérabilités Metasploit, escalade privilèges, documentation attaque/défense.",
-      en: "Full infrastructure pentest: service enumeration (SSH, FTP, Samba), Metasploit exploitation, privilege escalation, attack/defense documentation.",
+      fr: "Domaine lab.local monté avec virt-manager/KVM : contrôleur Windows Server 2022, client Windows 10 joint au domaine et Kali Linux. Configuration d'Active Directory et DNS, utilisateurs, partage SMB et permissions NTFS. Vérification des services avec Nmap et accès avec smbclient.",
+      en: "Built a lab.local domain with virt-manager/KVM: Windows Server 2022 domain controller, joined Windows 10 client, and Kali Linux. Configured Active Directory and DNS, users, an SMB share, and NTFS permissions. Checked services with Nmap and accessed the share with smbclient.",
     },
-    techs: ["Metasploitable", "Nmap", "Metasploit", "Hydra", "Linux"],
+    techs: ["virt-manager / KVM", "Windows Server 2022", "Active Directory", "DNS", "SMB", "Kali Linux", "Nmap", "smbclient"],
   },
   {
-    title: { fr: "Pentest Web - Burp Suite", en: "Web Penetration Testing - Burp Suite" },
+    title: { fr: "Tests web avec Burp Suite, DVWA et Juice Shop", en: "Web Testing with Burp Suite, DVWA, and Juice Shop" },
     description: {
-      fr: "Tests sécurité web: XSS (Reflected/Stored/DOM), SQL injections, CSRF, XXE, SSRF, authentication bypass. Interception proxy, fuzzing, exploitation chaînée.",
-      en: "Web security testing: XSS (Reflected/Stored/DOM), SQL injections, CSRF, XXE, SSRF, auth bypass. Proxy interception, fuzzing, chained exploitation.",
+      fr: "Installation et configuration de DVWA et OWASP Juice Shop, puis utilisation de Burp Suite pour explorer et tester des failles web en laboratoire : Broken Access Control, CSRF, XSS et injections SQL, dans le cadre du Top 10 OWASP.",
+      en: "Installed and configured DVWA and OWASP Juice Shop, then used Burp Suite to explore and test web vulnerabilities in a lab: Broken Access Control, CSRF, XSS, and SQL injection from the OWASP Top 10.",
     },
-    techs: ["Burp Suite", "HTTP/HTTPS", "SQL", "OWASP Top 10"],
+    techs: ["Burp Suite", "OWASP Top 10", "OWASP Juice Shop", "DVWA", "Broken Access Control", "CSRF", "Injections SQL", "XSS"],
   },
   {
-    title: { fr: "Sécurisation Serveur Nginx/Apache2", en: "Nginx/Apache2 Server Security" },
+    title: { fr: "Test FTP sur Metasploitable 2", en: "FTP Test on Metasploitable 2" },
     description: {
-      fr: "Production server hardening: SSL/TLS robuste, certificats Let's Encrypt, SSH management, firewall iptables, WAF, fail2ban, monitoring.",
-      en: "Production server hardening: robust SSL/TLS, Let's Encrypt certs, SSH management, iptables firewall, WAF, fail2ban, log monitoring.",
+      fr: "Test en laboratoire isolé : accès FTP anonyme, identification de vsFTPd 2.3.4 (CVE-2011-2523), puis exploitation avec Metasploit après énumération Nmap. Accès root obtenu dans le lab.",
+      en: "Isolated lab test: anonymous FTP access, identification of vsFTPd 2.3.4 (CVE-2011-2523), then Metasploit exploitation after Nmap enumeration. Root access obtained in the lab.",
     },
-    techs: ["Nginx", "Apache2", "SSL/TLS", "iptables", "fail2ban"],
+    techs: ["Metasploitable 2", "Nmap", "FTP", "vsFTPd 2.3.4", "Metasploit", "CVE-2011-2523"],
   },
   {
-    title: { fr: "Résolution CTF (TryHackMe & picoCTF)", en: "CTF Solving (TryHackMe & picoCTF)" },
+    title: { fr: "Configuration de services réseau sous Linux", en: "Linux Network Services Configuration" },
     description: {
-      fr: "Challenges CTF multi-domaines: énumération réseau, exploitation, escalade privilèges, reverse engineering, cryptographie, forensique.",
-      en: "Multi-domain CTF challenges: network enumeration, exploitation, privilege escalation, reverse engineering, cryptography, forensics.",
+      fr: "Configuration et découverte de services FTP et SMB et de serveurs web Apache2 et Nginx dans un environnement Linux virtualisé.",
+      en: "Configured and explored FTP and SMB services and Apache2 and Nginx web servers in a virtualized Linux environment.",
     },
-    techs: ["Nmap", "Metasploit", "Burp Suite", "Wireshark", "Python", "Linux"],
+    techs: ["Linux", "FTP", "SMB", "Apache2", "Nginx", "Virtualisation"],
+  },
+  {
+    title: { fr: "Résolution de challenges CTF", en: "CTF Challenge Practice" },
+    description: {
+      fr: "Résolution de challenges pratiques sur TryHackMe et CyLab Security Academy, anciennement picoCTF.",
+      en: "Solved hands-on challenges on TryHackMe and CyLab Security Academy, formerly picoCTF.",
+    },
+    techs: ["TryHackMe", "CyLab Security Academy", "Linux", "CTF"],
   },
 ];
 
 export const cvExperiencesByCategory: Record<CvCategory, CvExperience[]> = {
-  general: [experienceCyber, experienceWeb],
+  general: [experienceCyber],
   web: ENABLE_CV_VARIANTS ? [experienceWeb] : [],
   ai: ENABLE_CV_VARIANTS ? [experienceAcademic] : [],
   games: ENABLE_CV_VARIANTS ? [experienceGames] : [],
@@ -307,7 +320,24 @@ export const cvExperiencesByCategory: Record<CvCategory, CvExperience[]> = {
 };
 
 export const cvProjectsByCategory: Record<CvCategory, CvProject[]> = {
-  general: cyberProjects,
+  general: [
+    {
+      title: { fr: "Laboratoire Active Directory", en: "Active Directory Lab" },
+      description: {
+        fr: "Laboratoire Windows Server 2022 et Windows 10 : domaine lab.local, DNS, comptes utilisateurs et partages SMB avec permissions NTFS. Analyse des ports avec Nmap et vérification des accès avec smbclient.",
+        en: "Windows Server 2022 and Windows 10 lab: lab.local domain, DNS, user accounts, and SMB shares with NTFS permissions. Port analysis with Nmap and access checks with smbclient.",
+      },
+      techs: ["Windows Server 2022", "Active Directory", "DNS", "SMB", "Kali Linux", "Nmap", "smbclient"],
+    },
+    {
+      title: { fr: "Laboratoire de virtualisation et sécurité web", en: "Virtualization and Web Security Lab" },
+      description: {
+        fr: "Environnement Linux virtualisé avec services FTP et SMB, Fail2ban, DVWA et OWASP Juice Shop. Utilisation de Burp Suite pour analyser des requêtes et explorer des failles web comme Broken Access Control, CSRF, XSS et les injections SQL.",
+        en: "Virtualized Linux environment with FTP and SMB services, Fail2ban, DVWA, and OWASP Juice Shop. Used Burp Suite to analyze requests and explore web vulnerabilities such as Broken Access Control, CSRF, XSS, and SQL injection.",
+      },
+      techs: ["Linux", "Nginx", "FTP", "SMB", "Fail2ban", "Burp Suite", "DVWA", "OWASP Juice Shop", "OWASP Top 10"],
+    },
+  ],
   web: ENABLE_CV_VARIANTS ? webProjects : [],
   ai: ENABLE_CV_VARIANTS ? aiProjects : [],
   games: ENABLE_CV_VARIANTS ? gameProjects : [],
@@ -317,13 +347,15 @@ export const cvProjectsByCategory: Record<CvCategory, CvProject[]> = {
 
 export const cvSkillsByCategory: Record<CvCategory, CvSkillGroups> = {
   general: {
-    languages: ["Python", "Bash", "C", "C++", "JavaScript", "SQL"],
-    frameworks: ["Burp Suite", "Metasploit", "Nmap", "Wireshark", "Gobuster", "Hydra"],
-    databases: ["PostgreSQL", "MySQL"],
-    api: ["HTTP/HTTPS", "TCP/IP", "SSH", "SMB", "FTP", "REST", "JWT"],
-    tools: ["Linux (Kali, Ubuntu)", "Windows", "VMware", "Docker", "Nginx", "Apache2"],
-    other: ["sqlmap", "john the Ripper", "hashcat", "CyberChef", "Reverse Engineering"],
-    ai: [],
+    languages: ["C/C++", "Python", "JavaScript", "TypeScript", "Rust"],
+    frameworks: ["React", "Next.js"],
+    databases: ["PostgreSQL", "MySQL", "Oracle Database", "MongoDB"],
+    api: ["Modèle OSI", "FTP", "SMB", "HTTP"],
+    systems: ["Active Directory", "Virtualisation", "Linux", "Scripts Bash", "Kali Linux"],
+    tools: ["Nmap", "Wireshark", "Metasploit", "Burp Suite", "John the Ripper", "Hydra", "Gobuster"],
+    devtools: ["Docker", "Git", "Visual Studio Code"],
+    other: ["Pentest", "Sécurité web", "OWASP Top 10", "Injections SQL", "XSS", "CTF TryHackMe"],
+    ai: ["scikit-learn", "pandas", "NumPy"],
   },
   web: ENABLE_CV_VARIANTS
     ? {
@@ -331,7 +363,9 @@ export const cvSkillsByCategory: Record<CvCategory, CvSkillGroups> = {
         frameworks: ["React", "Next.js", "Node.js", "Express", "Tailwind CSS"],
         databases: ["PostgreSQL", "MySQL", "Prisma"],
         api: [],
-        tools: ["Git", "Docker", "Vercel", "Figma"],
+        systems: [],
+        tools: [],
+        devtools: ["Git", "Docker", "Visual Studio Code", "Vercel", "Figma"],
         other: [],
         ai: [],
       }
@@ -342,9 +376,11 @@ export const cvSkillsByCategory: Record<CvCategory, CvSkillGroups> = {
         frameworks: ["PyTorch", "TensorFlow", "scikit-learn"],
         databases: ["SQLite3", "PostgreSQL"],
         api: [],
-        tools: ["Jupyter", "Git", "Docker"],
+        systems: [],
+        tools: ["Jupyter"],
+        devtools: ["Git", "Docker", "Visual Studio Code"],
         other: [],
-        ai: ["Computer Vision", "NLP", "Model evaluation"],
+        ai: ["pandas", "NumPy", "Computer Vision", "NLP", "Model evaluation"],
       }
     : emptySkills,
   games: ENABLE_CV_VARIANTS
@@ -353,7 +389,9 @@ export const cvSkillsByCategory: Record<CvCategory, CvSkillGroups> = {
         frameworks: ["Raylib"],
         databases: [],
         api: [],
-        tools: ["Git", "CMake", "Visual Studio"],
+        systems: [],
+        tools: [],
+        devtools: ["Git", "CMake", "Visual Studio"],
         other: [],
         ai: [],
       }
@@ -364,19 +402,23 @@ export const cvSkillsByCategory: Record<CvCategory, CvSkillGroups> = {
         frameworks: ["Express.js", "React", "Next.js", "Tailwind CSS"],
         databases: ["PostgreSQL", "MySQL", "Prisma"],
         api: ["REST", "JSON", "JWT", "OAuth"],
-        tools: ["Docker", "Git", "CI/CD", "Vercel"],
+        systems: [],
+        tools: [],
+        devtools: ["Docker", "Git", "Visual Studio Code", "CI/CD", "Vercel"],
         other: ["Figma", "Modélisation 3D"],
         ai: [],
       }
     : emptySkills,
   cyber: ENABLE_CV_VARIANTS
     ? {
-        languages: ["Python", "Bash", "C", "C++", "JavaScript", "SQL"],
-        frameworks: ["Burp Suite", "Metasploit", "Nmap", "Wireshark", "Gobuster", "Hydra"],
-        databases: [],
-        api: ["HTTP/HTTPS", "TCP/IP", "SSH", "SMB", "FTP", "DNS", "SNMP"],
-        tools: ["Linux (Kali, Ubuntu)", "Windows", "VMware", "Docker", "Git", "Reverse Engineering"],
-        other: ["sqlmap", "john the Ripper", "hashcat", "CyberChef", "Shodan", "theHarvester", "Aircrack-ng"],
+        languages: ["C/C++", "Python", "JavaScript", "TypeScript", "Rust"],
+        frameworks: [],
+        databases: ["PostgreSQL", "MySQL", "Oracle Database", "MongoDB"],
+        api: ["Modèle OSI", "FTP", "SMB", "HTTP"],
+        systems: ["Active Directory", "Virtualisation", "Linux", "Scripts Bash", "Kali Linux"],
+        tools: ["Nmap", "Wireshark", "Metasploit", "Burp Suite", "John the Ripper", "Hydra", "Gobuster"],
+        devtools: ["Docker", "Git", "Visual Studio Code"],
+        other: ["Pentest", "Sécurité web", "OWASP Top 10", "Injections SQL", "XSS", "CTF TryHackMe"],
         ai: [],
       }
     : emptySkills,
@@ -384,8 +426,8 @@ export const cvSkillsByCategory: Record<CvCategory, CvSkillGroups> = {
 
 export const cvProfileByCategory: Record<CvCategory, LocalizedText | null> = {
   general: {
-    fr: "Étudiant en classe préparatoire d'ingénierie informatique (2e année). Orientation future: cybersécurité et pentest. Pratique active: Burp Suite, Metasploit, Nmap, CTF challenges. Méthodique, autonome et motivé par la sécurité offensive.",
-    en: "Engineering high school student - computing (2nd year). Future orientation: cybersecurity and penetration testing. Active practice: Burp Suite, Metasploit, Nmap, CTF challenges. Methodical, autonomous, and motivated by offensive security.",
+    fr: "Étudiant en Informatique et IA à HESTIM, avec une future spécialisation en cybersécurité. Je recherche un stage de fin d'année pour mettre en pratique mes compétences en programmation, réseaux et sécurité informatique.",
+    en: "Computer Science and AI student at HESTIM, planning to specialize in cybersecurity. Seeking an end-of-year internship to apply my skills in programming, networking, and information security.",
   },
   web: null,
   ai: null,
@@ -398,15 +440,18 @@ export const cvProfileByCategory: Record<CvCategory, LocalizedText | null> = {
     : null,
   cyber: ENABLE_CV_VARIANTS
     ? {
-        fr: "Étudiant en classe préparatoire d'ingénierie informatique (2e année), orientation cybersécurité et pentest. Pratique active: Burp Suite, Metasploit, Nmap, Wireshark. Expérience: pentest infrastructure, tests web (XSS, SQLi, CSRF, XXE, SSRF), hardening serveur, CTF challenges. Méthodique, responsable et motivé par la sécurité offensive.",
-        en: "2nd year engineering high school student, cybersecurity and penetration testing oriented. Active practice: Burp Suite, Metasploit, Nmap, Wireshark. Experience: infrastructure pentest, web security testing (XSS, SQLi, CSRF, XXE, SSRF), server hardening, CTF challenges. Methodical, responsible, and motivated by offensive security.",
+        fr: "Étudiant en troisième année de cycle Informatique et IA à HESTIM, avec une future spécialisation en cybersécurité. Expérience pratique en laboratoire : Active Directory, services réseau, applications web vulnérables, tests avec Burp Suite et challenges CTF.",
+        en: "Third-year Computer Science and AI student at HESTIM, planning to specialize in cybersecurity. Hands-on lab experience with Active Directory, network services, vulnerable web applications, Burp Suite testing, and CTF challenges.",
       }
     : null,
 };
 
 export const cvHeaderByCategory: Record<CvCategory, CvHeaderOverride> = {
   general: {
-    role: { fr: "Étudiant Prépa • Cybersécurité", en: "Engineering Student • Cybersecurity" },
+    role: { fr: "Étudiant en Informatique & IA • Orientation Cybersécurité", en: "Computer Science & AI Student • Cybersecurity Track" },
+    email: "dekenitoha097@gmail.com",
+    phone: "+212 681870979",
+    linkedin: "https://www.linkedin.com/in/toha-dekeni",
   },
   web: {},
   ai: {},
@@ -419,7 +464,7 @@ export const cvHeaderByCategory: Record<CvCategory, CvHeaderOverride> = {
     : {},
   cyber: ENABLE_CV_VARIANTS
     ? {
-        role: { fr: "Étudiant Prépa - Orientation Cybersécurité", en: "Engineering Student - Cybersecurity Oriented" },
+        role: { fr: "Étudiant en Informatique & IA • Cybersécurité", en: "Computer Science & AI Student • Cybersecurity" },
         phone: "+212 681870979",
       }
     : {},
@@ -428,16 +473,18 @@ export const cvHeaderByCategory: Record<CvCategory, CvHeaderOverride> = {
 export const cvSoftSkillsByCategory: Record<CvCategory, LocalizedList | null> = {
   general: {
     fr: [
-      "Pensée analytique & méthodologie structurée",
-      "Gestion responsable de vulnérabilités",
-      "Documentation technique détaillée",
-      "Communication technique claire",
+      "Travail d'équipe",
+      "Communication claire",
+      "Apprentissage autonome",
+      "Curiosité technique",
+      "Résolution de problèmes",
     ],
     en: [
-      "Analytical thinking & structured methodology",
-      "Responsible vulnerability management",
-      "Detailed technical documentation",
-      "Clear technical communication",
+      "Teamwork",
+      "Clear communication",
+      "Independent learning",
+      "Technical curiosity",
+      "Problem-solving",
     ],
   },
   web: null,
@@ -503,18 +550,14 @@ export const cvInterestsByCategory: Record<CvCategory, LocalizedList | null> = {
   cyber: ENABLE_CV_VARIANTS
     ? {
         fr: [
-          "Pentest d'infrastructures critiques",
-          "Veille en sécurité offensive & défensive",
-          "Développement d'exploits et d'outils",
-          "Bug bounty programs et responsabilité",
-          "IA et Machine Learning appliqués à la sécurité",
+          "Dessin et modélisation 3D",
+          "Programmation et CTF",
+          "Lecture",
         ],
         en: [
-          "Critical infrastructure penetration testing",
-          "Offensive & defensive security awareness",
-          "Exploit and security tool development",
-          "Bug bounty programs and responsible disclosure",
-          "AI and Machine Learning applied to security",
+          "Drawing and 3D modeling",
+          "Programming and CTFs",
+          "Reading",
         ],
       }
     : null,

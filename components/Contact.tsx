@@ -13,6 +13,7 @@ import {
   Briefcase,
   Github,
   Linkedin,
+  Shield,
   ArrowUpRight,
   CheckCircle,
   AlertCircle,
@@ -113,7 +114,12 @@ export default function Contact() {
     {
       icon: <Linkedin size={20} />,
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/toha-dekeni-9b0599356/",
+      href: "https://www.linkedin.com/in/toha-dekeni",
+    },
+    {
+      icon: <Shield size={20} />,
+      label: "TryHackMe",
+      href: "https://tryhackme.com/p/dekenitoha097",
     },
     {
       icon: <Mail size={20} />,

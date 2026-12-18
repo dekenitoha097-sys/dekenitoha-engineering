@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import Header from "@/components/Header";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import { Github, ExternalLink, Layers, Code2, Sparkles, Download, Eye } from "lucide-react";
+import { Github, ExternalLink, Download, Eye } from "lucide-react";
 import { trackProjectView, trackProjectGithub, trackProjectDemo } from "@/lib/analytics";
 import ProjectModal from "@/components/ProjectModal";
+import ProjectTechTag from "@/components/ProjectTechTag";
 import "@/components/ProjectModal.css";
 import "./projects-page.css";
 
@@ -15,8 +16,9 @@ import "./projects-page.css";
 // =============================================
 
 // Types
-type DomainFilter = "all" | "cybersecurity" | "web" | "ai" | "tools" | "academic" | "games";
-type LangFilter = "all" | "typescript" | "python" | "rust" | "cpp" | "javascript";
+type ProjectDomain = "cybersecurity" | "web" | "ai" | "tools" | "academic" | "games";
+type ProjectCategory = "cybersecurity" | "network" | "web" | "system" | "games";
+type LangFilter = "typescript" | "python" | "rust" | "cpp" | "javascript";
 
 interface Project {
   id: string;
@@ -24,14 +26,15 @@ interface Project {
   titleEn: string;
   descFr: string;
   descEn: string;
-  domain: DomainFilter;
+  domain: ProjectDomain;
+  category: ProjectCategory;
   lang: LangFilter;
   techs: string[];
   github: string;
   demo: string;
   download?: string;
   featured: boolean;
-  year: number;
+  year?: number;
   color: string; // gradient accent pour chaque projet
   images: string[]; // tableau d'images du projet (dans /public)
   featuresFr?: string[];
@@ -40,150 +43,99 @@ interface Project {
   resultsEn?: string[];
 }
 
-// ðŸŽ¨ Couleurs par domaine
-const domainColors: Record<string, string> = {  cybersecurity: "from-red-accent",  web: "from-blue-accent",
-  ai: "from-purple-accent",
-  tools: "from-orange-accent",
-  academic: "from-green-accent",
-  games: "from-pink-accent",
-};
-
 // Liste des projets â€” AJOUTE DES OBJETS ICI POUR AJOUTER DES PROJETS
 const projectsList: Project[] = [
-  {    id: "metasploitable-pentest",
-    titleFr: "Exploitation Metasploitable – Pentest Complet",
-    titleEn: "Metasploitable Exploitation – Full Pentest",
-    descFr:
-      "Pentest d'une infrastructure complète incluant énumération de services (SSH, FTP, Samba), exploitation de vulnérabilités avec Metasploit, escalade de privilèges et lateral movement. Documentation attaque/défense complète.",
-    descEn:
-      "Full infrastructure pentest including service enumeration (SSH, FTP, Samba), vulnerability exploitation with Metasploit, privilege escalation and lateral movement. Complete attack/defense documentation.",
-    domain: "cybersecurity",
-    lang: "python",
-    techs: ["Metasploitable", "Nmap", "Metasploit", "Hydra", "Linux"],
-    github: "",
-    demo: "",
-    featured: true,
-    year: 2025,
-    color: "#ef4444",
-    images: ["https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop"],
-    featuresFr: [
-      "Énumération complète des services réseau",
-      "Exploitation de vulnérabilités avec Metasploit",
-      "Escalade de privilèges réussie",
-      "Lateral movement dans l'infrastructure",
-      "Documentation attaque/défense détaillée"
-    ],
-    featuresEn: [
-      "Complete network service enumeration",
-      "Vulnerability exploitation with Metasploit",
-      "Successful privilege escalation",
-      "Lateral movement across infrastructure",
-      "Detailed attack/defense documentation"
-    ],
-    resultsFr: ["Accès root obtenu", "Infrastructure compromise", "Documentation complète"],
-    resultsEn: ["Root access obtained", "Infrastructure compromised", "Full documentation"]
-  },
   {
-    id: "burp-web-pentest",
-    titleFr: "Pentest Web – Burp Suite",
-    titleEn: "Web Pentest – Burp Suite",
-    descFr:
-      "Tests de sécurité web basés sur OWASP Top 10 : XSS (Reflected, Stored, DOM), SQL Injection, CSRF, XXE, SSRF, authentication bypass et fuzzing avec exploitation chaînée. Rapport technique complet.",
-    descEn:
-      "Web security testing based on OWASP Top 10: XSS (Reflected, Stored, DOM), SQL Injection, CSRF, XXE, SSRF, authentication bypass and chained exploitation. Complete technical report.",
+    id: "active-directory-lab",
+    titleFr: "Home lab Active Directory",
+    titleEn: "Active Directory Home Lab",
+    descFr: "Montage d'un domaine lab.local avec Windows Server 2022 comme contrôleur de domaine, un client Windows 10 joint au domaine et Kali Linux pour les tests. Configuration d'Active Directory et DNS, comptes utilisateurs, partage SMB et permissions de partage/NTFS. Vérification des services avec Nmap et accès au partage avec smbclient.",
+    descEn: "Built a lab.local domain with Windows Server 2022 as the domain controller, a joined Windows 10 client, and Kali Linux for testing. Configured Active Directory and DNS, user accounts, an SMB share, and share/NTFS permissions. Checked services with Nmap and accessed the share with smbclient.",
     domain: "cybersecurity",
+    category: "cybersecurity",
     lang: "javascript",
-    techs: ["Burp Suite", "HTTP/HTTPS", "SQL", "JavaScript", "OWASP"],
+    techs: ["virt-manager / KVM", "Windows Server 2022", "Active Directory", "DNS", "SMB", "Kali Linux", "Nmap", "smbclient"],
     github: "",
     demo: "",
     featured: true,
-    year: 2025,
     color: "#ef4444",
-    images: ["https://images.unsplash.com/photo-1516321318423-f06f70a504f9?w=800&h=600&fit=crop"],
-    featuresFr: [
-      "Injection SQL avancée",
-      "XSS Stored et Reflected",
-      "CSRF et XXE exploitation",
-      "Authentication bypass techniques",
-      "Exploitation chaînée de vulnérabilités"
-    ],
-    featuresEn: [
-      "Advanced SQL Injection",
-      "XSS Stored and Reflected",
-      "CSRF and XXE exploitation",
-      "Authentication bypass techniques",
-      "Chained vulnerability exploitation"
-    ],
-    resultsFr: ["Multiples vulnérabilités trouvées", "Rapport OWASP complet", "Recommandations sécurité"],
-    resultsEn: ["Multiple vulnerabilities found", "Complete OWASP report", "Security recommendations"]
+    images: ["/projects/active_directory1.png", "/projects/active_directory2.png", "/projects/active_directory3.png"],
+    featuresFr: ["Contrôleur de domaine lab.local", "Client Windows 10 joint au domaine", "Partage SMB et permissions NTFS", "Scan Nmap et test d'accès avec smbclient"],
+    featuresEn: ["lab.local domain controller", "Windows 10 client joined to the domain", "SMB share and NTFS permissions", "Nmap scan and access test with smbclient"]
   },
   {
-    id: "nginx-hardening",
-    titleFr: "Sécurisation Serveur Nginx/Apache2",
-    titleEn: "Nginx/Apache2 Server Hardening",
-    descFr:
-      "Hardening serveur en environnement de production : configuration SSL/TLS, gestion SSH sécurisée, firewall (iptables), WAF et fail2ban, monitoring et logs. Sécurité complète du serveur.",
-    descEn:
-      "Production server hardening: SSL/TLS configuration, secure SSH management, firewall (iptables), WAF and fail2ban, monitoring and logs. Complete server security.",
+    id: "juice-shop-dvwa-lab",
+    titleFr: "Tests web avec Burp Suite, DVWA et Juice Shop",
+    titleEn: "Web Testing with Burp Suite, DVWA, and Juice Shop",
+    descFr: "Installation et configuration de DVWA et OWASP Juice Shop, puis utilisation de Burp Suite pour explorer et tester des failles web en laboratoire : Broken Access Control, CSRF, XSS et injections SQL, dans le cadre du Top 10 OWASP.",
+    descEn: "Installed and configured DVWA and OWASP Juice Shop, then used Burp Suite to explore and test web vulnerabilities in a lab: Broken Access Control, CSRF, XSS, and SQL injection from the OWASP Top 10.",
     domain: "cybersecurity",
+    category: "cybersecurity",
+    lang: "javascript",
+    techs: ["Burp Suite", "DVWA", "OWASP Juice Shop", "OWASP Top 10", "Broken Access Control", "CSRF", "XSS", "Injections SQL"],
+    github: "",
+    demo: "",
+    featured: true,
+    color: "#ef4444",
+    images: ["/projects/test_web_juice_price.png", "/projects/test_web_dvwa.png"],
+    featuresFr: ["Installation et configuration de DVWA et Juice Shop", "Interception et analyse des requêtes avec Burp Suite", "Exploration de Broken Access Control, CSRF, XSS et injections SQL"],
+    featuresEn: ["Installed and configured DVWA and Juice Shop", "Intercepted and analyzed requests with Burp Suite", "Explored Broken Access Control, CSRF, XSS, and SQL injection"]
+  },
+  {
+    id: "metasploitable2-ftp-pentest",
+    titleFr: "Test FTP sur Metasploitable 2",
+    titleEn: "FTP Test on Metasploitable 2",
+    descFr: "Test de pénétration réalisé dans un laboratoire pédagogique isolé : découverte des services avec Nmap, accès FTP anonyme, identification de vsFTPd 2.3.4 vulnérable (CVE-2011-2523) et exploitation avec Metasploit. L'exploitation a permis d'obtenir un accès root.",
+    descEn: "Penetration test in an isolated educational lab: discovered services with Nmap, tested anonymous FTP access, identified vulnerable vsFTPd 2.3.4 (CVE-2011-2523), and exploited it with Metasploit. The exploit provided root access.",
+    domain: "cybersecurity",
+    category: "cybersecurity",
     lang: "python",
-    techs: ["Nginx", "Apache2", "SSL/TLS", "iptables", "fail2ban", "Linux"],
+    techs: ["Metasploitable 2", "Nmap", "FTP", "vsFTPd 2.3.4", "Metasploit", "CVE-2011-2523"],
     github: "",
-    demo: "",
+    demo: "https://lnkd.in/e66HW5SD",
     featured: true,
-    year: 2025,
     color: "#ef4444",
-    images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop"],
-    featuresFr: [
-      "Configuration SSL/TLS robuste",
-      "SSH fort et key-based authentication",
-      "Firewall iptables optimisé",
-      "WAF et fail2ban configurés",
-      "Monitoring et alertes de sécurité"
-    ],
-    featuresEn: [
-      "Robust SSL/TLS configuration",
-      "Strong SSH and key-based auth",
-      "Optimized iptables firewall",
-      "WAF and fail2ban configured",
-      "Security monitoring and alerts"
-    ],
-    resultsFr: ["Serveur sécurisé", "Zéro intrusion", "Compliance OWASP"],
-    resultsEn: ["Secured server", "Zero intrusions", "OWASP compliance"]
+    images: ["/projects/ftp_metasploitable.png", "/projects/ftp_metasploitable2.png"],
+    featuresFr: ["Accès FTP anonyme observé", "Service vulnérable identifié", "Exploitation via Metasploit en laboratoire"],
+    featuresEn: ["Anonymous FTP access identified", "Vulnerable service identified", "Metasploit exploitation in a lab"],
+    resultsFr: ["Accès root obtenu dans le laboratoire"],
+    resultsEn: ["Root access obtained in the lab"]
   },
   {
-    id: "ctf-challenges",
-    titleFr: "Résolution CTF – TryHackMe & picoCTF",
-    titleEn: "CTF Challenges – TryHackMe & picoCTF",
-    descFr:
-      "Résolution de challenges en cybersécurité : énumération, exploitation, escalade de privilèges, reverse engineering, cryptographie et forensique. Plus de 50 challenges complétés avec documentation complète.",
-    descEn:
-      "Cybersecurity challenge resolution: enumeration, exploitation, privilege escalation, reverse engineering, cryptography and forensics. 50+ challenges completed with complete documentation.",
-    domain: "cybersecurity",
-    lang: "cpp",
-    techs: ["TryHackMe", "picoCTF", "Linux", "Reverse Engineering", "Cryptography"],
+    id: "linux-network-services-lab",
+    titleFr: "Configuration de services réseau sous Linux",
+    titleEn: "Linux Network Services Configuration",
+    descFr: "Configuration et découverte de services FTP et SMB ainsi que des serveurs web Apache2 et Nginx dans un environnement Linux virtualisé.",
+    descEn: "Configured and explored FTP and SMB services, along with Apache2 and Nginx web servers, in a virtualized Linux environment.",
+    domain: "tools",
+    category: "network",
+    lang: "python",
+    techs: ["Linux", "FTP", "SMB", "Apache2", "Nginx", "Virtualisation"],
     github: "",
     demo: "",
     featured: true,
-    year: 2025,
-    color: "#ef4444",
-    images: ["https://images.unsplash.com/photo-1516321318423-f06f70a504f9?w=800&h=600&fit=crop"],
-    featuresFr: [
-      "Énumération avancée des systèmes",
-      "Exploitation et escalade de privilèges",
-      "Reverse engineering de binaires",
-      "Cryptographie et décryptage",
-      "Forensique et analyse de logs"
-    ],
-    featuresEn: [
-      "Advanced system enumeration",
-      "Exploitation and privilege escalation",
-      "Binary reverse engineering",
-      "Cryptography and decryption",
-      "Forensics and log analysis"
-    ],
-    resultsFr: ["50+ challenges résolus", "Certifications TryHackMe", "Compétences évaluées"],
-    resultsEn: ["50+ challenges solved", "TryHackMe certificates", "Verified skills"]
+    color: "#f59e0b",
+    images: ["/projects/linux-network-services.svg"],
+    featuresFr: ["Configuration de services FTP et SMB", "Configuration de serveurs Apache2 et Nginx", "Pratique en environnement virtualisé"],
+    featuresEn: ["Configured FTP and SMB services", "Configured Apache2 and Nginx servers", "Practiced in a virtualized environment"]
+  },
+  {
+    id: "ctf-practice",
+    titleFr: "Résolution de challenges CTF",
+    titleEn: "CTF Challenge Practice",
+    descFr: "Résolution de challenges pratiques sur TryHackMe et CyLab Security Academy, anciennement picoCTF.",
+    descEn: "Solved hands-on cybersecurity challenges on TryHackMe and CyLab Security Academy, formerly picoCTF.",
+    domain: "academic",
+    category: "cybersecurity",
+    lang: "python",
+    techs: ["TryHackMe", "CyLab Security Academy", "Linux", "CTF"],
+    github: "",
+    demo: "",
+    featured: true,
+    color: "#22c55e",
+    images: ["/projects/ctf_tryhackme.png"],
+    featuresFr: ["Exercices pratiques de cybersécurité", "Résolution de challenges sur plusieurs plateformes"],
+    featuresEn: ["Hands-on cybersecurity exercises", "Solved challenges across multiple platforms"]
   },
   {    id: "portfolio",
     titleFr: "Portfolio Personnel",
@@ -193,6 +145,7 @@ const projectsList: Project[] = [
     descEn:
       "Next-gen portfolio site with Next.js, glassmorphism design, bilingual FR/EN, custom i18n system, CV PDF generation, premium print styles.",
     domain: "web",
+    category: "web",
     lang: "typescript",
     techs: ["Next.js", "TypeScript", "CSS", "html2pdf.js"],
     github: "https://github.com/dekenitoha097-sys/dekenitoha-engineering.git",
@@ -227,6 +180,7 @@ const projectsList: Project[] = [
     descEn:
       "Modern e-commerce application developed with Next.js, featuring dynamic product management, interactive cart and optimized user experience. Performant architecture with hybrid rendering (SSR/CSR) and responsive interface.",
     domain: "web",
+    category: "web",
     lang: "typescript",
     techs: ["Next.js", "TypeScript", "Tailwind"],
     github: "https://github.com/dekenitoha097-sys/store",
@@ -259,6 +213,7 @@ const projectsList: Project[] = [
     descEn:
       "Interactive web application allowing users to answer dynamic quizzes with real-time score saving. Custom API backend with Node.js and Express for data management, modern interface and fluid experience optimized for mobile and desktop.",
     domain: "web",
+    category: "web",
     lang: "typescript",
     techs: ["React", "TypeScript", "Node.js", "Express"],
     github: "https://github.com/dekenitoha097-sys/quizhub",
@@ -293,6 +248,7 @@ const projectsList: Project[] = [
     descEn:
       "Analytics dashboard with advanced data visualization, interactive charts and real-time updates. Designed to provide clear insights thanks to a performant front-end architecture and effective server-side data flow management.",
     domain: "web",
+    category: "web",
     lang: "typescript",
     techs: ["React", "D3.js", "Node.js"],
     github: "https://github.com/dekenitoha097-sys/deke.dashboard.com",
@@ -327,6 +283,7 @@ const projectsList: Project[] = [
     descEn:
       "Memory game developed in Python with a score system stored in a SQLite3 database. Players can choose between multiple grid sizes ranging from 4x4 to 6x6.",
     domain: "games",
+    category: "games",
     lang: "python",
     techs: ["Python", "SQLite3"],
     github: "https://github.com/dekenitoha097-sys/memory_game.git",
@@ -362,6 +319,7 @@ const projectsList: Project[] = [
     descEn:
       "Breakout game developed in C++ using the Raylib library. It features 30 levels, a main menu, settings, sound management, and multiple difficulty levels.",
     domain: "games",
+    category: "games",
     lang: "cpp",
     techs: ["C++", "Raylib", "nlohmann/json"],
     github: "https://github.com/dekenitoha097-sys/breakout-game.git",
@@ -397,6 +355,7 @@ const projectsList: Project[] = [
     descEn:
       "Mini system monitor developed in C and C++ to track the real-time status of a Linux system. The project displays CPU and RAM usage, Load Average, system uptime, and swap memory. It provides two display modes: console output in the terminal and a dynamic web interface using HTML, CSS, and JavaScript.",
     domain: "tools",
+    category: "system",
     lang: "cpp",
     techs: ["C", "C++", "JSON", "HTML", "CSS", "JavaScript", "httplib"],
     github: "https://github.com/dekenitoha097-sys/monic.git",
@@ -431,6 +390,7 @@ const projectsList: Project[] = [
   descEn:
     "IoT school project using a temperature and humidity sensor to collect real-time data and store it in a database. Values can be visualized via a simple interface or used for further analysis.",
   domain: "academic",
+  category: "system",
   lang: "python",
   techs: ["Python", "SQLite3", "ESP32", "DHT22"],
   github: "https://github.com/tohaDEKENI/esp32-weather-station-Projet-Fin-d-ann-e-.git",
@@ -458,27 +418,18 @@ const projectsList: Project[] = [
 }
 ];
 
-// Filtres disponibles
-const domainFilters: DomainFilter[] = ["all", "cybersecurity", "web", "ai", "tools", "academic", "games"];
-const langFilters: LangFilter[] = ["all", "typescript", "python", "rust", "cpp", "javascript"];
-
 // =============================================
 
 export default function ProjectsPage() {
   const { t, locale } = useTranslation();
-  const [activeDomain, setActiveDomain] = useState<DomainFilter>("all");
-  const [activeLang, setActiveLang] = useState<LangFilter>("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndices, setCurrentImageIndices] = useState<Record<string, number>>({});
+  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory | "all">("all");
 
-  const filteredProjects = useMemo(() => {
-    return projectsList.filter((p) => {
-      const domainMatch = activeDomain === "all" || p.domain === activeDomain;
-      const langMatch = activeLang === "all" || p.lang === activeLang;
-      return domainMatch && langMatch;
-    });
-  }, [activeDomain, activeLang]);
+  const filteredProjects = selectedCategory === "all"
+    ? projectsList
+    : projectsList.filter((project) => project.category === selectedCategory);
 
   const openModal = (project: Project) => {
     // Track project view
@@ -522,7 +473,6 @@ export default function ProjectsPage() {
   // Stats dynamiques
   const totalProjects = projectsList.length;
   const totalTechs = [...new Set(projectsList.flatMap((p) => p.techs))].length;
-  const totalDomains = [...new Set(projectsList.map((p) => p.domain))].length;
 
   return (
     <main className="portfolio-page">
@@ -565,65 +515,30 @@ export default function ProjectsPage() {
                   {t("projectsPage.stats.techs" as TranslationKey)}
                 </span>
               </div>
-              <div className="pp-stat-divider" />
-              <div className="pp-stat">
-                <span className="pp-stat-value">{totalDomains}</span>
-                <span className="pp-stat-label">
-                  {t("projectsPage.stats.domains" as TranslationKey)}
-                </span>
-              </div>
             </div>
           </div>
         </section>
 
-        {/* â”€â”€ Barre de filtres sticky â”€â”€ */}
-        <div className="pp-filter-bar">
-          <div className="pp-filter-bar-inner">
-
-            {/* Filtre par domaine */}
-            <div className="pp-filter-group">
-              <span className="pp-filter-label">
-                <Layers size={14} />
-                {t("projectsPage.domainLabel" as TranslationKey)}
-              </span>
-              <div className="pp-filter-chips">
-                {domainFilters.map((d) => (
-                  <button
-                    key={d}
-                    className={`pp-chip ${activeDomain === d ? "pp-chip--active" : ""}`}
-                    onClick={() => setActiveDomain(d)}
-                  >
-                    {t(`projectsPage.filter.${d}` as TranslationKey)}
-                    {activeDomain === d && d !== "all" && (
-                      <span className="pp-chip-count">
-                        {projectsList.filter((p) => p.domain === d).length}
-                      </span>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Filtre par langage */}
-            <div className="pp-filter-group">
-              <span className="pp-filter-label">
-                <Code2 size={14} />
-                {t("projectsPage.langLabel" as TranslationKey)}
-              </span>
-              <div className="pp-filter-chips">
-                {langFilters.map((l) => (
-                  <button
-                    key={l}
-                    className={`pp-chip pp-chip--lang ${activeLang === l ? "pp-chip--active" : ""}`}
-                    onClick={() => setActiveLang(l)}
-                  >
-                    {t(`projectsPage.langFilter.${l}` as TranslationKey)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
+        <nav className="pp-category-filters" aria-label={locale === "fr" ? "Filtrer les projets par domaine" : "Filter projects by domain"}>
+          {([
+            ["all", locale === "fr" ? "Tous" : "All"],
+            ["cybersecurity", locale === "fr" ? "Cybersécurité" : "Cybersecurity"],
+            ["network", locale === "fr" ? "Réseau" : "Networking"],
+            ["web", "Web"],
+            ["system", locale === "fr" ? "Système" : "Systems"],
+            ["games", locale === "fr" ? "Jeux" : "Games"],
+          ] as const).map(([category, label]) => (
+            <button
+              key={category}
+              type="button"
+              className={`pp-category-filter${selectedCategory === category ? " pp-category-filter--active" : ""}`}
+              aria-pressed={selectedCategory === category}
+              onClick={() => setSelectedCategory(category)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
 
         {/* â”€â”€ Grille de projets â€” Layout Bento â”€â”€ */}
         <div className="pp-bento">
@@ -695,20 +610,6 @@ export default function ProjectsPage() {
                 {/* Top accent line */}
                 <div className="pp-card-accent-line" />
 
-                {/* Header */}
-                <div className="pp-card-header">
-                  <div className="pp-card-domain-badge">
-                    {t(`projectsPage.filter.${project.domain}` as TranslationKey)}
-                  </div>
-                  <span className="pp-card-year">{project.year}</span>
-                  {project.featured && (
-                    <span className="pp-card-featured-badge">
-                      <Sparkles size={12} />
-                      {t("projectsPage.featured" as TranslationKey)}
-                    </span>
-                  )}
-                </div>
-
                 {/* Title + Desc */}
                 <h2 className="pp-card-title">
                   {locale === "fr" ? project.titleFr : project.titleEn}
@@ -723,7 +624,7 @@ export default function ProjectsPage() {
                 {/* Tech stack */}
                 <div className="pp-card-techs">
                   {project.techs.map((tech) => (
-                    <span key={tech} className="pp-tech">{tech}</span>
+                    <ProjectTechTag key={tech} tech={tech} className="pp-tech" />
                   ))}
                 </div>
 
@@ -757,7 +658,11 @@ export default function ProjectsPage() {
                       onClick={() => trackProjectDemo(project.id, project.titleFr || project.titleEn)}
                     >
                       <ExternalLink size={16} />
-                      <span>{t("projects.viewDemo" as TranslationKey)}</span>
+                      <span>
+                        {project.id === "metasploitable2-ftp-pentest"
+                          ? locale === "fr" ? "Lire le rapport" : "Read the report"
+                          : t("projects.viewDemo" as TranslationKey)}
+                      </span>
                     </a>
                   )}
                   {project.domain === "games" && project.download && (

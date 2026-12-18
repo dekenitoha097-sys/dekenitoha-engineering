@@ -4,22 +4,26 @@ const hero = {
     "hero.firstName": "DEKENI",
     "hero.lastName": "Toha",
     "hero.description":
-      "Étudiant en Classe Préparatoire d'Informatique (2e année) | Orientation: <strong>Cybersécurité & Pentest</strong> | Pratique: Burp Suite, Metasploit, Nmap | Passionné par l'exploitation responsable et la sécurisation d'infrastructure",
+      "Étudiant en Informatique et IA à HESTIM | Future spécialisation en <strong>cybersécurité</strong> | Programmation, réseaux et sécurité informatique",
     "hero.socialLabel": "Réseaux & Contact",
     "hero.cta.contact": "Me Contacter",
-    "hero.cta.projects": "Voir mes Projets Cyber",
-    "hero.badge": "Prépa 2e Année · Cybersécurité (Orientation)",
+    "hero.cta.projects": "Voir mes projets",
+    "hero.badge": "Informatique & IA · HESTIM",
+    "hero.techs.toggle": "Voir les autres technologies",
+    "hero.techs.back": "Revenir aux technologies principales",
   },
   en: {
     "hero.greeting": "Hello, I am",
     "hero.firstName": "DEKENI",
     "hero.lastName": "Toha",
     "hero.description":
-      "2nd year Engineering High School Student in Computing | Orientation: <strong>Cybersecurity & Penetration Testing</strong> | Practice: Burp Suite, Metasploit, Nmap | Passionate about responsible exploitation and infrastructure hardening",
+      "Computer Science and AI student at HESTIM | Planning to specialize in <strong>cybersecurity</strong> | Programming, networking, and information security",
     "hero.socialLabel": "Social & Contact",
     "hero.cta.contact": "Contact Me",
-    "hero.cta.projects": "View Cyber Projects",
-    "hero.badge": "Prep 2nd Year · Cybersecurity (Orientation)",
+    "hero.cta.projects": "View my projects",
+    "hero.badge": "Computer Science & AI · HESTIM",
+    "hero.techs.toggle": "Explore other technologies",
+    "hero.techs.back": "Back to featured technologies",
   },
 } as const;
 

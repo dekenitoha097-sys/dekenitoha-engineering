@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { X, ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
+import ProjectTechTag from "./ProjectTechTag";
 
 interface ProjectDetail {
   id: string;
@@ -113,7 +114,7 @@ export default function ProjectModal({ project, isOpen, onClose, locale }: Proje
           {/* Tech Stack */}
           <div className="project-modal-techs">
             {project.techs.map((tech) => (
-              <span key={tech} className="project-modal-tech">{tech}</span>
+              <ProjectTechTag key={tech} tech={tech} className="project-modal-tech" />
             ))}
           </div>
 
@@ -156,7 +157,11 @@ export default function ProjectModal({ project, isOpen, onClose, locale }: Proje
             {project.demo && (
               <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-modal-action project-modal-action--demo">
                 <ExternalLink size={18} />
-                <span>{locale === "fr" ? "Voir la démo" : "View Demo"}</span>
+                <span>
+                  {project.id === "metasploitable2-ftp-pentest"
+                    ? locale === "fr" ? "Lire le rapport" : "Read the report"
+                    : locale === "fr" ? "Voir la démo" : "View Demo"}
+                </span>
               </a>
             )}
           </div>

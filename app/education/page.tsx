@@ -10,6 +10,7 @@ const educationItems = [
   { id: 1, current: true },
   { id: 2, current: false },
   { id: 3, current: false },
+  { id: 4, current: false },
 ];
 
 export default function EducationPage() {

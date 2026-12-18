@@ -107,6 +107,28 @@
   align-items: center;
 }
 
+.techstack-expand-btn {
+  margin-top: 0.9rem;
+  border: 0;
+  padding: 0.25rem 0;
+  background: transparent;
+  color: #7dd3fc;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.techstack-expand-btn:hover {
+  color: #c4b5fd;
+  text-decoration: underline;
+}
+
+.techstack-expand-btn:focus-visible {
+  outline: 2px solid #7dd3fc;
+  outline-offset: 3px;
+}
+
 /* --- Responsive --- */
 @media (max-width: 768px) {
   .techstack-grid {

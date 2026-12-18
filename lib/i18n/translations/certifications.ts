@@ -52,6 +52,21 @@ const certifications = {
     "cert.5.desc":
       "Fondamentaux JavaScript : syntaxe, variables, fonctions, tableaux, objets et bonnes pratiques.",
     "cert.5.date": "2026",
+
+    "cert.6.title": "Oracle SQL Basics",
+    "cert.6.issuer": "Coursera",
+    "cert.6.desc": "Fondamentaux du langage SQL avec Oracle Database.",
+    "cert.6.date": "Nov. 2026",
+
+    "cert.7.title": "Oracle Database Foundations",
+    "cert.7.issuer": "Coursera",
+    "cert.7.desc": "Notions fondamentales d'Oracle Database et des bases de données relationnelles.",
+    "cert.7.date": "—",
+
+    "cert.8.title": "Introduction aux outils de cybersécurité et aux cyberattaques",
+    "cert.8.issuer": "Coursera",
+    "cert.8.desc": "Introduction aux outils de cybersécurité, aux principales catégories de cyberattaques et aux mesures de défense.",
+    "cert.8.date": "Avr. 2026",
   },
   en: {
     // --- Section Homepage ---
@@ -104,6 +119,21 @@ const certifications = {
     "cert.5.desc":
       "JavaScript fundamentals: syntax, variables, functions, arrays, objects, and best practices.",
     "cert.5.date": "2026",
+
+    "cert.6.title": "Oracle SQL Basics",
+    "cert.6.issuer": "Coursera",
+    "cert.6.desc": "Fundamentals of SQL with Oracle Database.",
+    "cert.6.date": "Nov. 2026",
+
+    "cert.7.title": "Oracle Database Foundations",
+    "cert.7.issuer": "Coursera",
+    "cert.7.desc": "Core concepts of Oracle Database and relational databases.",
+    "cert.7.date": "—",
+
+    "cert.8.title": "Introduction to Cybersecurity Tools & Cyberattacks",
+    "cert.8.issuer": "Coursera",
+    "cert.8.desc": "Introduction to cybersecurity tools, common cyberattack categories, and defensive measures.",
+    "cert.8.date": "Apr. 2026",
   },
 };
 

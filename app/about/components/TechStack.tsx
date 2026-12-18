@@ -2,63 +2,37 @@
 
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
+import {
+  BrainCircuit,
+  Code2,
+  Database,
+  Network,
+  Server,
+  ShieldCheck,
+  Wrench,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
+import { portfolioSkillCategories } from "@/lib/skills";
+import { useState } from "react";
 import "./TechStack.css";
 
-const techCategories = [
-  {
-    key: "software",
-    techs: [
-      { name: "C", icon: "devicon-c-plain colored" },
-      { name: "C++", icon: "devicon-cplusplus-plain colored" },
-      { name: "Python", icon: "devicon-python-plain colored" },
-      { name: "TypeScript", icon: "devicon-typescript-plain colored" },
-      { name: "Rust", icon: "devicon-rust-original" },
-      { name: "Java", icon: "devicon-java-plain colored" },
-    ],
-  },
-  {
-    key: "web",
-    techs: [
-      { name: "React", icon: "devicon-react-original colored" },
-      { name: "Next.js", icon: "devicon-nextjs-plain" },
-      { name: "Node.js", icon: "devicon-nodejs-plain colored" },
-      { name: "Tailwind CSS", icon: "devicon-tailwindcss-original colored" },
-      { name: "HTML", icon: "devicon-html5-plain colored" },
-      { name: "CSS", icon: "devicon-css3-plain colored" },
-      { name: "Framer Motion", icon: "devicon-framermotion-original" },
-    ],
-  },
-  {
-    key: "ai",
-    techs: [
-      { name: "Machine Learning", icon: "devicon-python-plain colored" },
-      { name: "Scikit-learn", icon: "devicon-python-plain colored" },
-      { name: "NumPy", icon: "devicon-numpy-plain" },
-      { name: "Pandas", icon: "devicon-pandas-plain" },
-      { name: "Matplotlib", icon: "devicon-matplotlib-plain" },
-    ],
-  },
-  {
-    key: "databases",
-    techs: [
-      { name: "PostgreSQL", icon: "devicon-postgresql-plain colored" },
-      { name: "MySQL", icon: "devicon-mysql-plain colored" },
-      { name: "SQL", icon: "devicon-azuresqldatabase-plain colored" },
-    ],
-  },
-  {
-    key: "tools",
-    techs: [
-      { name: "Git", icon: "devicon-git-plain colored" },
-      { name: "Docker", icon: "devicon-docker-plain colored" },
-      { name: "Linux", icon: "devicon-linux-plain" },
-      { name: "VS Code", icon: "devicon-vscode-plain colored" },
-    ],
-  },
-];
+const fallbackIcons: Record<string, LucideIcon> = {
+  languages: Code2,
+  frameworks: Code2,
+  networks: Network,
+  systems: Server,
+  databases: Database,
+  cybersecurity: ShieldCheck,
+  tools: Wrench,
+  devtools: Wrench,
+  ai: BrainCircuit,
+  softskills: Users,
+};
 
 export default function TechStack() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const [expandedCategories, setExpandedCategories] = useState<Record<string, boolean>>({});
 
   return (
     <section className="techstack-section">
@@ -76,23 +50,40 @@ export default function TechStack() {
         </div>
 
         <div className="techstack-grid">
-          {techCategories.map((category, catIndex) => (
+          {portfolioSkillCategories.map((category, catIndex) => (
             <div
               key={category.key}
               className="techstack-category"
               style={{ animationDelay: `${0.2 + catIndex * 0.1}s` }}
             >
               <h3 className="techstack-category-title">
-                {t(`aboutPage.tech.${category.key}` as TranslationKey)}
+                {t(`skills.cat.${category.key}` as TranslationKey)}
               </h3>
               <div className="techstack-pills">
-                {category.techs.map((tech) => (
-                  <span key={tech.name} className="techstack-pill">
-                    <i className={`${tech.icon} techstack-pill-icon`} />
-                    {tech.name}
-                  </span>
-                ))}
+                {(expandedCategories[category.key] ? category.skills : category.skills.slice(0, 6)).map((skill) => {
+                  const Icon = fallbackIcons[category.key];
+                  return (
+                    <span key={skill.name} className="techstack-pill">
+                      {skill.devicon ? (
+                        <i className={`${skill.devicon} techstack-pill-icon`} />
+                      ) : (
+                        <Icon size={16} className="techstack-pill-icon" />
+                      )}
+                      {locale === "en" ? skill.nameEn ?? skill.name : skill.name}
+                    </span>
+                  );
+                })}
               </div>
+              {category.skills.length > 6 && (
+                <button
+                  type="button"
+                  className="techstack-expand-btn"
+                  aria-expanded={Boolean(expandedCategories[category.key])}
+                  onClick={() => setExpandedCategories((current) => ({ ...current, [category.key]: !current[category.key] }))}
+                >
+                  {t(expandedCategories[category.key] ? "skills.showLess" as TranslationKey : "skills.showAll" as TranslationKey)}
+                </button>
+              )}
             </div>
           ))}
         </div>

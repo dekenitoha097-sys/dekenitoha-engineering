@@ -8,6 +8,9 @@ import { trackCertificateView } from "@/lib/analytics";
 import { Award, ArrowRight, ExternalLink } from "lucide-react";
 
 const certsList = [
+  { id: 6, image: "/courcera-certificats/oracle_sql_basique.png", link: "https://coursera.org/share/c012d2a11daaf2ecc28ebb5481a2bb59" },
+  { id: 7, image: "/courcera-certificats/les_base_de_oracle_database.png", link: "https://coursera.org/share/65c8696bf7706a3f84f6dc3ddf22011c" },
+  { id: 8, image: "/courcera-certificats/introduction_cybersecurite_et_cuberattaque.png", link: "https://coursera.org/share/f5c648dad87f30855942cd40d50afc0a" },
   { id: 1, image: "/courcera-certificats/developpement_web.png", link: "https://www.coursera.org/account/accomplishments/verify/KZYXSW93VCLW" },
   { id: 2, image: "/courcera-certificats/communication.png", link: "https://www.coursera.org/account/accomplishments/verify/TXT97Q2TQGNO" },
   { id: 3, image: "/courcera-certificats/network_and_security.png", link: "https://www.coursera.org/account/accomplishments/verify/IW89T3BPL73V" },
