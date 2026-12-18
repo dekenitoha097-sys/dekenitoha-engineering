@@ -4,14 +4,21 @@
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  padding: 1.5rem 0;
-  position: sticky;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 1rem max(0.75rem, calc((100% - 1280px) / 2 + 2rem));
+  position: fixed;
+  inset: 0 0 auto;
   top: 0;
   z-index: 100;
   background: rgba(5, 5, 5, 0.6);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
+}
+
+.header-spacer {
+  height: 68px;
 }
 
 .brand {
@@ -243,7 +250,11 @@
 /* --- Header Responsive --- */
 @media (max-width: 992px) {
   .site-header {
-    padding: 1rem 0;
+    padding: 0.75rem 1rem;
+  }
+
+  .header-spacer {
+    height: 60px;
   }
 
   .burger {

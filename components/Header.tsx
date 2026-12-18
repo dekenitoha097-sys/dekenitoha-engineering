@@ -32,48 +32,51 @@ export default function Header() {
   ];
 
   return (
-    <header className="site-header fixed" role="banner">
-      <Link href="/" className="brand" aria-label="Retour à l'accueil">
-        <span className="brand-logo">DK</span>
-        {t("brand")}
-      </Link>
+    <>
+      <header className="site-header fixed" role="banner">
+        <Link href="/" className="brand" aria-label="Retour à l'accueil">
+          <span className="brand-logo">DK</span>
+          {t("brand")}
+        </Link>
 
-      <nav className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Navigation principale">
-        {navigation.map(({ label, href }) => {
-          const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
-          return (
-            <Link
-              key={label}
-              href={href}
-              className={`nav-link ${isActive ? "active" : ""}`}
-              aria-current={isActive ? "page" : undefined}
-            >
-              {label}
-            </Link>
-          );
-        })}
-        {/* Mobile-only actions inside nav */}
-        <div className="mobile-nav-actions">
+        <nav className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Navigation principale">
+          {navigation.map(({ label, href }) => {
+            const isActive = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            return (
+              <Link
+                key={label}
+                href={href}
+                className={`nav-link ${isActive ? "active" : ""}`}
+                aria-current={isActive ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            );
+          })}
+          {/* Mobile-only actions inside nav */}
+          <div className="mobile-nav-actions">
+            <LanguageSwitcher />
+          </div>
+        </nav>
+
+        <div className="header-actions">
           <LanguageSwitcher />
         </div>
-      </nav>
 
-      <div className="header-actions">
-        <LanguageSwitcher />
-      </div>
+        <button
+          className={`burger ${menuOpen ? "open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </header>
 
-      <button
-        className={`burger ${menuOpen ? "open" : ""}`}
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Menu"
-        aria-expanded={menuOpen}
-      >
-        <span />
-        <span />
-        <span />
-      </button>
-
+      <div className="header-spacer" aria-hidden="true" />
       {menuOpen && <div className="nav-overlay" onClick={() => setMenuOpen(false)} />}
-    </header>
+    </>
   );
 }

@@ -632,6 +632,7 @@
   }
 
   .site-header,
+  .header-spacer,
   .cv-hero,
   .section-indicator {
     display: none !important;
