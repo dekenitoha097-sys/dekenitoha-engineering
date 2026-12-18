@@ -13,7 +13,6 @@ import {
   Briefcase,
   Github,
   Linkedin,
-  Shield,
   ArrowUpRight,
   CheckCircle,
   AlertCircle,
@@ -22,6 +21,7 @@ import {
   MessageSquare,
   FileText,
 } from "lucide-react";
+import TryHackMeLogo from "@/components/TryHackMeLogo";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
@@ -117,7 +117,7 @@ export default function Contact() {
       href: "https://www.linkedin.com/in/toha-dekeni",
     },
     {
-      icon: <Shield size={20} />,
+      icon: <TryHackMeLogo width={34} height={21} />,
       label: "TryHackMe",
       href: "https://tryhackme.com/p/dekenitoha097",
     },

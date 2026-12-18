@@ -4,9 +4,10 @@ import { useRef } from "react";
 import Header from "@/components/Header";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import { Download, Printer, MapPin, Mail, Phone, Github, Linkedin, Globe, Shield } from "lucide-react";
+import { Download, Printer, MapPin, Mail, Phone, Github, Linkedin, Globe } from "lucide-react";
 import { trackCvDownload, trackCvPrint, trackGithubVisit } from "@/lib/analytics";
 import Image from "next/image";
+import TryHackMeLogo from "@/components/TryHackMeLogo";
 import {
   cvExperiencesByCategory,
   cvProjectsByCategory,
@@ -220,7 +221,7 @@ export default function CVPage() {
                 {headerOverride.linkedin ?? personalInfo.linkedin}
               </span>
               <span className="cv-contact-item">
-                <Shield size={14} />
+                <TryHackMeLogo width={30} height={18} />
                 <a href={headerOverride.tryhackme ?? personalInfo.tryhackme} target="_blank" rel="noopener noreferrer">
                   TryHackMe
                 </a>

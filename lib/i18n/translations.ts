@@ -14,6 +14,7 @@ import certifications from "./translations/certifications";
 import blog from "./translations/blog";
 import contact from "./translations/contact";
 import footer from "./translations/footer";
+import creative from "./translations/creative";
 
 export const languages = ["fr", "en"] as const;
 export type Locale = (typeof languages)[number];
@@ -31,6 +32,7 @@ const translations = {
     ...blog.fr,
     ...contact.fr,
     ...footer.fr,
+    ...creative.fr,
   },
   en: {
     ...common.en,
@@ -44,6 +46,7 @@ const translations = {
     ...blog.en,
     ...contact.en,
     ...footer.en,
+    ...creative.en,
   },
 } as const;
 

@@ -22,6 +22,7 @@ interface SkillItem {
   name: string;
   nameEn?: string;
   devicon?: string;
+  iconSrc?: string;
 }
 
 interface SkillCategory {
@@ -101,12 +102,15 @@ export default function SkillsPage() {
           {filteredCategories.map((cat, catIdx) => (
             <section
               key={cat.titleKey}
-              className="sp-category"
+              className={`sp-category sp-category-${cat.key}`}
               style={{ animationDelay: `${0.1 + catIdx * 0.1}s` }}
             >
-              <h2 className="sp-category-title">
-                {t(cat.titleKey as TranslationKey)}
-              </h2>
+              <div className="sp-category-heading">
+                <h2 className="sp-category-title">{t(cat.titleKey as TranslationKey)}</h2>
+                <span className="sp-category-count" aria-label={`${t(cat.titleKey as TranslationKey)}: ${cat.skills.length}`}>
+                  {String(cat.skills.length).padStart(2, "0")}
+                </span>
+              </div>
               <div className="sp-skills-list">
                 {(expandedCategories[cat.key] ? cat.skills : cat.skills.slice(0, 6)).map((skill, skillIdx) => (
                   <article
@@ -144,6 +148,7 @@ export default function SkillsPage() {
 }
 
 function SkillIcon({ skill, category }: { skill: SkillItem; category: SkillCategory["key"] }) {
+  if (skill.iconSrc) return <img src={skill.iconSrc} alt="" aria-hidden="true" />;
   if (skill.devicon) return <i className={skill.devicon} aria-hidden="true" />;
   const Icon = fallbackIcons[category];
   return <Icon size={24} aria-hidden="true" />;

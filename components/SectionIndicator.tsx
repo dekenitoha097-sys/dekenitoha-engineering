@@ -11,6 +11,7 @@ const SECTIONS = [
   { id: "projects", label: "Projects" },
   { id: "certifications", label: "Certifications" },
   { id: "blog", label: "Blog" },
+  { id: "creations", label: "Créations" },
   { id: "contact", label: "Contact" },
 ];
 

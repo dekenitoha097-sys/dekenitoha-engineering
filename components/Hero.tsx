@@ -3,11 +3,12 @@
 import "./Hero.css";
 import Image from "next/image";
 import Link from "next/link";
-import { Github, Linkedin, Mail, FileText, Shield } from "lucide-react";
+import { Github, Linkedin, Mail, FileText } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { portfolioSkillCategories } from "@/lib/skills";
+import TryHackMeLogo from "@/components/TryHackMeLogo";
 
 interface SocialItem {
   nameKey: TranslationKey;
@@ -19,7 +20,7 @@ interface SocialItem {
 const SOCIAL_LINKS: ReadonlyArray<SocialItem> = [
   { nameKey: "social.github", href: "https://github.com/dekenitoha097-sys", isExternal: true, icon: <Github size={18} /> },
   { nameKey: "social.linkedin", href: "https://www.linkedin.com/in/toha-dekeni", isExternal: true, icon: <Linkedin size={18} /> },
-  { nameKey: "social.tryhackme", href: "https://tryhackme.com/p/dekenitoha097", isExternal: true, icon: <Shield size={18} /> },
+  { nameKey: "social.tryhackme", href: "https://tryhackme.com/p/dekenitoha097", isExternal: true, icon: null },
   { nameKey: "social.email", href: "mailto:dekenitoha097@gmail.com", isExternal: true, icon: <Mail size={18} /> },
   { nameKey: "social.cv", href: "/cv", icon: <FileText size={18} /> },
 ];
@@ -84,7 +85,7 @@ export default function Hero() {
                   })}
                 >
                   {nameKey === "social.tryhackme" ? (
-                    <img src="/tryhackme-logo.svg" alt="" className="social-tryhackme-logo" aria-hidden="true" />
+                    <TryHackMeLogo width={34} height={22} />
                   ) : icon}
                   <span className="social-tooltip" aria-hidden="true">{t(nameKey)}</span>
                 </a>

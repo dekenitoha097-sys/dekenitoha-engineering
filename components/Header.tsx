@@ -5,6 +5,7 @@ import "./Header.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "@/lib/i18n";
+import type { TranslationKey } from "@/lib/i18n/translations";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 export default function Header() {
@@ -25,6 +26,7 @@ export default function Header() {
     { label: t("nav.projects"), href: "/projects" },
     {label:t("nav.certifications"), href: "/certifications"},
     { label: t("nav.blog"), href: "/blogs" },
+    { label: t("nav.creations" as TranslationKey), href: "/creations" },
     {label: t("nav.cv"), href: "/cv" },
     { label: t("nav.contact"), href: "/contact" },
   ];

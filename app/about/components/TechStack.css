@@ -107,6 +107,12 @@
   align-items: center;
 }
 
+.techstack-pill-image {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+}
+
 .techstack-expand-btn {
   margin-top: 0.9rem;
   border: 0;

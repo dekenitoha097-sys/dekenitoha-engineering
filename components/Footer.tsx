@@ -7,7 +7,6 @@ import Link from "next/link";
 import {
   Github,
   Linkedin,
-  Shield,
   Mail,
   Heart,
   Coffee,
@@ -16,6 +15,7 @@ import {
   Code2,
   Sparkles,
 } from "lucide-react";
+import TryHackMeLogo from "@/components/TryHackMeLogo";
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -31,6 +31,7 @@ export default function Footer() {
     { label: t("nav.projects"), href: "/projects" },
     { label: t("nav.education"), href: "/education" },
     { label: t("nav.certifications"), href: "/certifications" },
+    { label: t("nav.creations" as TranslationKey), href: "/creations" },
   ];
 
   const resourceLinks = [
@@ -55,7 +56,7 @@ export default function Footer() {
       href: "https://www.linkedin.com/in/toha-dekeni",
     },
     {
-      icon: <Shield size={18} />,
+      icon: <TryHackMeLogo width={34} height={21} />,
       label: "TryHackMe",
       href: "https://tryhackme.com/p/dekenitoha097",
     },

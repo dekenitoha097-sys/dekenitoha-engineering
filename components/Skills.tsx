@@ -79,6 +79,7 @@ export default function Skills() {
                 <div className="skills-card-techs">
                   {(expandedCategories[cat.key] ? cat.skills : cat.skills.slice(0, 6)).map((skill) => (
                     <span key={skill.name} className="skills-tag">
+                      {skill.iconSrc && <img src={skill.iconSrc} alt="" aria-hidden="true" />}
                       {locale === "en" ? skill.nameEn ?? skill.name : skill.name}
                     </span>
                   ))}

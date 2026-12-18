@@ -64,7 +64,9 @@ export default function TechStack() {
                   const Icon = fallbackIcons[category.key];
                   return (
                     <span key={skill.name} className="techstack-pill">
-                      {skill.devicon ? (
+                      {skill.iconSrc ? (
+                        <img src={skill.iconSrc} alt="" aria-hidden="true" className="techstack-pill-icon techstack-pill-image" />
+                      ) : skill.devicon ? (
                         <i className={`${skill.devicon} techstack-pill-icon`} />
                       ) : (
                         <Icon size={16} className="techstack-pill-icon" />

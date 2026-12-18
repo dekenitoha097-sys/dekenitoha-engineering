@@ -6,6 +6,7 @@ import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Certifications from "@/components/Certifications";
 import Blog from "@/components/Blog";
+import CreativeWork from "@/components/CreativeWork";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SectionIndicator from "@/components/SectionIndicator";
@@ -22,6 +23,7 @@ export default function Home() {
         <Projects />
         <Certifications />
         <Blog />
+        <CreativeWork />
         <Contact />
         <Footer />
         <SectionIndicator />
