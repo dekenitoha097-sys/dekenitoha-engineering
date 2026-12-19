@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { portfolioSkillCategories } from "@/lib/skills";
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import "./skills-page.css";
@@ -68,6 +69,7 @@ export default function SkillsPage() {
     <main className="portfolio-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="skills" />
 
         <section className="sp-hero">
           <div className="sp-hero-container">

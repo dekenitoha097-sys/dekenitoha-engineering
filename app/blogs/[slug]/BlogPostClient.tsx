@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import type { BlogPost } from "@/lib/blog";
@@ -27,6 +28,7 @@ export default function BlogPostClient({ post }: Props) {
     <main className="portfolio-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="blog" />
 
         <article
           className="blog-article"

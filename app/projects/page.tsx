@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { Github, ExternalLink, Download, Eye } from "lucide-react";
@@ -478,6 +479,7 @@ export default function ProjectsPage() {
     <main className="portfolio-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="projects" />
 
         {/* â”€â”€ Hero immersif â”€â”€ */}
         <section className="pp-hero">

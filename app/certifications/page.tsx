@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { Award, ExternalLink, Shield } from "lucide-react";
@@ -78,6 +79,7 @@ export default function CertificationsPage() {
     <main className="portfolio-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="certifications" />
 
         {/* ── Hero ── */}
         <section className="cp-hero">

@@ -36,15 +36,20 @@ export default function ProjectModal({ project, isOpen, onClose, locale }: Proje
   }, [project]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
-    return () => {
-      document.body.style.overflow = "unset";
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
     };
-  }, [isOpen]);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen || !project) return null;
 
@@ -64,12 +69,17 @@ export default function ProjectModal({ project, isOpen, onClose, locale }: Proje
   };
 
   return (
-    <div className="project-modal-overlay" onClick={onClose}>
+    <div
+      className="project-modal-overlay"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <button type="button" className="project-modal-close" onClick={onClose} aria-label={locale === "fr" ? "Fermer les détails du projet" : "Close project details"}>
+        <X size={24} />
+        <span>{locale === "fr" ? "Fermer" : "Close"}</span>
+      </button>
       <div className="project-modal-content" onClick={(e) => e.stopPropagation()}>
-        <button className="project-modal-close" onClick={onClose}>
-          <X size={24} />
-        </button>
-
         {/* Image Gallery */}
         <div className="project-modal-gallery">
           <div className="project-modal-image-container">

@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import type { BlogMeta } from "@/lib/blog";
@@ -43,6 +44,7 @@ export default function BlogsPageClient({ posts }: Props) {
     <main className="portfolio-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="blog" />
 
         {/* ── Hero ── */}
         <section className="bp-hero">
