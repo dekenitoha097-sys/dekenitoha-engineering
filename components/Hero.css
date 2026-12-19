@@ -424,6 +424,32 @@
   }
 }
 
+@media (max-width: 768px) {
+  .orbit-switch {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: 40px;
+    height: 40px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.42), 0 0 0 3px rgba(255, 255, 255, 0.1);
+  }
+
+  .dice-mark {
+    width: 23px;
+    height: 23px;
+  }
+
+  .status-badge {
+    right: 3.5rem;
+    bottom: 0.65rem;
+    left: 0.65rem;
+    width: fit-content;
+    max-width: calc(100% - 4.2rem);
+    padding: 5px 8px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 480px) {
   .hero {
     padding: 1.5rem 0;
@@ -465,9 +491,9 @@
   }
 
   .status-badge {
-    bottom: 16px;
-    left: 16px;
-    padding: 6px 12px;
-    font-size: 0.75rem;
+    bottom: 0.65rem;
+    left: 0.65rem;
+    padding: 5px 8px;
+    font-size: 0.68rem;
   }
 }
