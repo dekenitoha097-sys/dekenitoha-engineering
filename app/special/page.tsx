@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import { defaultCvContent } from "@/app/cv/cv-data";
 import {
@@ -247,6 +248,7 @@ export default function SpecialPage() {
   return (
     <main className="portfolio-page special-page">
       <Header />
+      <HomeSectionReturn section="hero" />
       
       {!isUnlocked ? (
         <div className="password-gate">

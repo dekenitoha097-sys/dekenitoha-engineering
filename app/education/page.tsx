@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { GraduationCap, MapPin, BookOpen, Trophy, Calendar } from "lucide-react";
@@ -20,6 +21,7 @@ export default function EducationPage() {
     <main className="portfolio-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="education" />
 
         {/* Hero */}
         <section className="edu-hero">

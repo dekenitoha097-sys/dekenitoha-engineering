@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
 import { Download, Printer, MapPin, Mail, Phone, Github, Linkedin, Globe, Shield } from "lucide-react";
@@ -85,6 +86,7 @@ export default function CVPage() {
     <main className="portfolio-page cv-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="cv" />
         <section className="cv-hero">
           <div className="cv-hero-container">
             <div className="cv-hero-copy">

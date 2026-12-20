@@ -1,6 +1,7 @@
 "use client";
 
 import Header from "@/components/Header";
+import HomeSectionReturn from "@/components/HomeSectionReturn";
 import Timeline from "./components/Timeline";
 import TechStack from "./components/TechStack";
 import { useTranslation } from "@/lib/i18n";
@@ -24,6 +25,7 @@ export default function AboutPage() {
     <main className="portfolio-page">
       <div className="hero-shell">
         <Header />
+        <HomeSectionReturn section="about" />
 
         <section className="about-page-hero">
           <div className="about-page-hero-container">
