@@ -26,6 +26,177 @@ export interface CvProject {
 export type CvSkillGroupKey = "languages" | "frameworks" | "databases" | "api" | "systems" | "tools" | "devtools" | "other" | "ai";
 export type CvSkillGroups = Record<CvSkillGroupKey, string[]>;
 
+export interface CvEducation {
+  period: LocalizedText;
+  degree: LocalizedText;
+  school: LocalizedText;
+  location: LocalizedText;
+  description: LocalizedText;
+  subjects: LocalizedList;
+  achievements: LocalizedList;
+}
+
+export interface CvContent {
+  header: {
+    name: string;
+    role: LocalizedText;
+    location: LocalizedText;
+    email: string;
+    phone: string;
+    portfolio: string;
+    github: string;
+    linkedin: string;
+    tryhackme: string;
+    photo: string;
+  };
+  profile: LocalizedText;
+  sectionTitles: Record<"profile" | "education" | "experience" | "projects" | "skills" | "softSkills" | "languages" | "interests", LocalizedText>;
+  education: CvEducation[];
+  experiences: CvExperience[];
+  projects: CvProject[];
+  skillLabels: Record<CvSkillGroupKey, LocalizedText>;
+  skills: CvSkillGroups;
+  softSkills: LocalizedList;
+  languages: LocalizedList;
+  interests: LocalizedList;
+}
+
+export const defaultCvContent: CvContent = {
+  header: {
+    name: "DEKENI Toha",
+    role: {
+      fr: "Étudiant en Informatique & IA · Orientation Cybersécurité",
+      en: "Computer Science & AI Student · Cybersecurity",
+    },
+    location: { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
+    email: "dekenitoha097@gmail.com",
+    phone: "+212 681870979",
+    portfolio: "https://dekenitoha-engineering.vercel.app",
+    github: "https://github.com/dekenitoha097-sys",
+    linkedin: "https://www.linkedin.com/in/toha-dekeni",
+    tryhackme: "https://tryhackme.com/p/dekenitoha097",
+    photo: "",
+  },
+  profile: {
+    fr: "Étudiant en troisième année de cycle Informatique et Intelligence Artificielle à HESTIM, je m’intéresse à la cybersécurité, aux réseaux et au développement logiciel. J’apprends par la pratique à travers des projets, des laboratoires et des challenges techniques.",
+    en: "Third-year Computer Science and Artificial Intelligence student at HESTIM, interested in cybersecurity, networking, and software development. I learn through hands-on projects, labs, and technical challenges.",
+  },
+  sectionTitles: {
+    profile: { fr: "Profil", en: "Profile" },
+    education: { fr: "Formation", en: "Education" },
+    experience: { fr: "Expériences et projets", en: "Experience and Projects" },
+    projects: { fr: "Projets complémentaires", en: "Additional Projects" },
+    skills: { fr: "Compétences", en: "Skills" },
+    softSkills: { fr: "Qualités", en: "Strengths" },
+    languages: { fr: "Langues", en: "Languages" },
+    interests: { fr: "Centres d’intérêt", en: "Interests" },
+  },
+  education: [
+    {
+      period: { fr: "2026 - 2027 · En cours", en: "2026 - 2027 · In progress" },
+      degree: { fr: "3e année - Informatique & Intelligence Artificielle", en: "3rd Year - Computer Science & Artificial Intelligence" },
+      school: { fr: "HESTIM", en: "HESTIM" },
+      location: { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
+      description: { fr: "Année en cours, orientée vers le développement web, les systèmes et les infrastructures informatiques.", en: "Current year focused on web development, systems, and IT infrastructure." },
+      subjects: {
+        fr: ["Programmation des bases de données", "Conception orientée objet & UML", "Robotique : Python et ROS 2", "Développement web full-stack", "Structures de données", "Interface homme-machine", "Initiation ERP SAP S/4HANA"],
+        en: ["Database programming", "Object-oriented design & UML", "Robotics: Python and ROS 2", "Full-stack web development", "Data structures", "Human-computer interaction", "Introduction to SAP S/4HANA ERP"],
+      },
+      achievements: { fr: ["Progression en développement backend avec PHP", "Renforcement des compétences en systèmes et réseaux"], en: ["Progress in backend development with PHP", "Strengthened systems and networking skills"] },
+    },
+    {
+      period: { fr: "2025 - 2026 · Validée", en: "2025 - 2026 · Completed" },
+      degree: { fr: "2e année - Informatique & Intelligence Artificielle", en: "2nd Year - Computer Science & Artificial Intelligence" },
+      school: { fr: "HESTIM", en: "HESTIM" },
+      location: { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
+      description: { fr: "Année universitaire validée à HESTIM Casablanca.", en: "Academic year completed at HESTIM Casablanca." },
+      subjects: { fr: ["Développement web", "Bases de données", "Réseaux", "Architecture des ordinateurs", "Automate programmable"], en: ["Web development", "Databases", "Networking", "Computer architecture", "Programmable logic controllers"] },
+      achievements: { fr: ["Progression sur les modules système et réseaux", "Renforcement en développement web et bases de données"], en: ["Progress in systems and networking modules", "Strengthened web development and database skills"] },
+    },
+    {
+      period: { fr: "2024 - 2025 · Validée", en: "2024 - 2025 · Completed" },
+      degree: { fr: "1re année - Informatique", en: "1st Year - Computer Science" },
+      school: { fr: "HESTIM", en: "HESTIM" },
+      location: { fr: "Casablanca, Maroc", en: "Casablanca, Morocco" },
+      description: { fr: "Acquisition des fondamentaux de l’informatique et de la communication professionnelle.", en: "Built foundations in computer science and professional communication." },
+      subjects: { fr: ["Fondamentaux de la programmation", "Structures de données", "Algorithmique", "Bases de données", "Expression et communication"], en: ["Programming fundamentals", "Data structures", "Algorithms", "Databases", "Communication"] },
+      achievements: { fr: ["Maîtrise des bases en programmation et algorithmique", "Construction d’une base solide en structures de données"], en: ["Gained programming and algorithm fundamentals", "Built a strong foundation in data structures"] },
+    },
+    {
+      period: { fr: "2023 - 2024", en: "2023 - 2024" },
+      degree: { fr: "Baccalauréat scientifique · Mention Bien", en: "Scientific Baccalaureate · Good Honors" },
+      school: { fr: "Lycée de Sokodé", en: "Sokodé High School" },
+      location: { fr: "Sokodé, Togo", en: "Sokodé, Togo" },
+      description: { fr: "Baccalauréat scientifique obtenu avec Mention Bien.", en: "Scientific baccalaureate awarded with Good Honors." },
+      subjects: { fr: ["Mathématiques", "Physique-chimie", "Sciences de la vie et de la Terre"], en: ["Mathematics", "Physics and chemistry", "Life and Earth sciences"] },
+      achievements: { fr: ["Mention Bien", "Solide raisonnement scientifique"], en: ["Good Honors", "Strong scientific reasoning"] },
+    },
+  ],
+  experiences: [
+    {
+      period: { fr: "Juin - Août 2026", en: "June - August 2026" },
+      role: { fr: "Stage · Développement IoT et robotique", en: "Internship · IoT and Robotics Development" },
+      company: { fr: "H-FAB, laboratoire de HESTIM", en: "H-FAB, HESTIM laboratory" },
+      tasks: {
+        fr: ["Conçu une flotte de deux robots autonomes basés sur ESP32.", "Mis en place la communication robots-serveur via MQTT et développé le serveur de dispatch.", "Réalisé une interface web de supervision et de gestion de la flotte.", "Pris en compte la sécurité dans l’architecture du système."],
+        en: ["Designed a fleet of two autonomous ESP32-based robots.", "Set up robot-server communication with MQTT and developed the dispatch server.", "Built a web interface to monitor and manage the fleet.", "Considered security in the system architecture."],
+      },
+    },
+  ],
+  projects: [
+    {
+      title: { fr: "Home lab Active Directory", en: "Active Directory Home Lab" },
+      description: { fr: "Montage d’un domaine lab.local avec Windows Server 2022, un client Windows 10 et Kali Linux. Configuration d’Active Directory, DNS, utilisateurs, partages SMB et permissions NTFS ; observation des services avec Nmap et smbclient.", en: "Built a lab.local domain with Windows Server 2022, a Windows 10 client, and Kali Linux. Configured Active Directory, DNS, users, SMB shares, and NTFS permissions; observed services with Nmap and smbclient." },
+      techs: ["Windows Server 2022", "Active Directory", "DNS", "SMB", "Kali Linux", "Nmap"],
+    },
+    {
+      title: { fr: "Tests web avec Burp Suite, DVWA et Juice Shop", en: "Web Testing with Burp Suite, DVWA, and Juice Shop" },
+      description: { fr: "Installation et exploration de DVWA et OWASP Juice Shop. Tests en laboratoire de failles du Top 10 OWASP : Broken Access Control, CSRF, XSS et injections SQL.", en: "Installed and explored DVWA and OWASP Juice Shop. Tested OWASP Top 10 vulnerabilities in a lab: Broken Access Control, CSRF, XSS, and SQL injection." },
+      techs: ["Burp Suite", "DVWA", "OWASP Juice Shop", "OWASP Top 10"],
+    },
+    {
+      title: { fr: "Test FTP sur Metasploitable 2", en: "FTP Test on Metasploitable 2" },
+      description: { fr: "Énumération Nmap, test de l’accès anonyme et exploitation en laboratoire de vsFTPd 2.3.4 avec Metasploit.", en: "Used Nmap to enumerate services, tested anonymous access, and exploited vsFTPd 2.3.4 with Metasploit in an isolated lab." },
+      techs: ["Nmap", "FTP", "Metasploit", "Metasploitable 2"],
+    },
+    {
+      title: { fr: "Services réseau sous Linux", en: "Linux Network Services" },
+      description: { fr: "Configuration de services FTP, SMB, Apache2 et Nginx dans un environnement Linux virtualisé.", en: "Configured FTP, SMB, Apache2, and Nginx services in a virtualized Linux environment." },
+      techs: ["Linux", "FTP", "SMB", "Apache2", "Nginx"],
+    },
+    {
+      title: { fr: "Challenges CTF", en: "CTF Challenges" },
+      description: { fr: "Résolution de challenges pratiques sur TryHackMe et picoCTF/CyLab Security Academy.", en: "Solved hands-on challenges on TryHackMe and picoCTF/CyLab Security Academy." },
+      techs: ["TryHackMe", "CyLab Security Academy", "Linux"],
+    },
+  ],
+  skillLabels: {
+    languages: { fr: "Langages", en: "Programming Languages" },
+    frameworks: { fr: "Frameworks", en: "Frameworks" },
+    databases: { fr: "Bases de données", en: "Databases" },
+    api: { fr: "Réseaux et protocoles", en: "Networks and Protocols" },
+    systems: { fr: "Systèmes et infrastructure", en: "Systems and Infrastructure" },
+    tools: { fr: "Outils de sécurité", en: "Security Tools" },
+    devtools: { fr: "Outils de développement", en: "Development Tools" },
+    other: { fr: "Cybersécurité", en: "Cybersecurity" },
+    ai: { fr: "Data et IA", en: "Data and AI" },
+  },
+  skills: {
+    languages: ["C/C++", "Python", "JavaScript", "TypeScript", "Rust"],
+    frameworks: ["React", "Next.js"],
+    databases: ["PostgreSQL", "MySQL", "Oracle Database", "MongoDB"],
+    api: ["Modèle OSI", "FTP", "SMB", "HTTP", "MQTT"],
+    systems: ["Active Directory", "Virtualisation", "Linux", "Scripts Bash", "Kali Linux"],
+    tools: ["Nmap", "Wireshark", "Metasploit", "Burp Suite", "John the Ripper", "Hydra", "Gobuster"],
+    devtools: ["Docker", "Git", "Visual Studio Code"],
+    other: ["Pentest en laboratoire", "OWASP Top 10", "Injections SQL", "XSS", "CTF"],
+    ai: ["scikit-learn", "pandas", "NumPy"],
+  },
+  softSkills: { fr: ["Apprentissage autonome", "Travail d’équipe", "Communication", "Curiosité technique", "Résolution de problèmes"], en: ["Independent learning", "Teamwork", "Communication", "Technical curiosity", "Problem-solving"] },
+  languages: { fr: ["Français · langue maternelle", "Anglais · notions"], en: ["French · native", "English · basic"] },
+  interests: { fr: ["Dessin", "Modélisation 3D avec Blender", "Programmation", "CTF", "Lecture"], en: ["Drawing", "3D modeling with Blender", "Programming", "CTFs", "Reading"] },
+};
+
 export type CvHeaderOverride = Partial<{
   name: string;
   role: LocalizedText;

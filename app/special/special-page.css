@@ -178,16 +178,129 @@
   background-clip: text;
 }
 
-.special-note {
-  display: inline-block;
-  background: rgba(99, 102, 241, 0.1);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  color: #a5b4fc;
-  padding: 0.5rem 1.5rem;
-  border-radius: 8px;
-  font-family: monospace;
-  font-size: 1.1rem;
-  margin-bottom: 2rem;
+.cv-admin-panel {
+  margin: 2.5rem 0 4rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(8, 20, 32, 0.96), rgba(14, 18, 31, 0.94));
+}
+
+.cv-admin-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.cv-admin-heading h2 {
+  margin: 0 0 0.5rem;
+  color: #f4faff;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.cv-admin-heading p {
+  max-width: 760px;
+  margin: 0;
+  color: #aebdca;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.cv-admin-preview,
+.cv-admin-save,
+.cv-admin-reset {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(103, 232, 249, 0.26);
+  border-radius: 10px;
+  background: rgba(34, 211, 238, 0.08);
+  color: #d9faff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cv-admin-save {
+  border-color: rgba(34, 211, 238, 0.48);
+  background: #0891b2;
+  color: #fff;
+}
+
+.cv-admin-preview:hover,
+.cv-admin-save:hover:not(:disabled),
+.cv-admin-reset:hover {
+  filter: brightness(1.15);
+}
+
+.cv-admin-save:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.cv-admin-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #e6f7ff;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.cv-admin-editor {
+  display: block;
+  width: 100%;
+  min-height: 620px;
+  resize: vertical;
+  padding: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  outline: none;
+  background: #080d15;
+  color: #d5f0ff;
+  font: 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 2;
+}
+
+.cv-admin-editor:focus {
+  border-color: rgba(103, 232, 249, 0.65);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+}
+
+.cv-admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.cv-admin-message {
+  flex-basis: 100%;
+  color: #a5f3fc;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 640px) {
+  .cv-admin-heading {
+    flex-direction: column;
+  }
+
+  .cv-admin-editor {
+    min-height: 480px;
+    font-size: 0.72rem;
+  }
+
+  .cv-admin-actions > button,
+  .cv-admin-preview {
+    width: 100%;
+  }
 }
 
 .special-stats {

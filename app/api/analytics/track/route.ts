@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isAuthorizedSpecialRequest } from '@/lib/special-auth';
 
 // Configure your MySQL database connection
 // You'll need to install mysql2: npm install mysql2
@@ -25,7 +26,8 @@ type EventType =
   | 'project_click_github'
   | 'project_click_demo'
   | 'contact_submit'
-  | 'github_visit';
+  | 'github_visit'
+  | 'page_view';
 
 export async function POST(request: NextRequest) {
   let connection;
@@ -49,7 +51,8 @@ export async function POST(request: NextRequest) {
       'project_click_github',
       'project_click_demo',
       'contact_submit',
-      'github_visit'
+      'github_visit',
+      'page_view'
     ];
 
     if (!eventType || !validEvents.includes(eventType)) {
@@ -67,21 +70,30 @@ export async function POST(request: NextRequest) {
                     'unknown';
 
     // Determine device type
-    const deviceType = userAgent.includes('Mobile') ? 'mobile' : 
-                      userAgent.includes('Tablet') ? 'tablet' : 'desktop';
+    const deviceType = /ipad|tablet/i.test(userAgent) ? 'tablet' :
+                      /mobile|iphone|android/i.test(userAgent) ? 'mobile' : 'desktop';
 
     connection = await pool.getConnection();
-    
-    // Handle first_visit - create/update visitor
-    if (eventType === 'first_visit' && sessionId && language) {
+
+    // Count one visit per browser session. Repeated route changes or retries
+    // update the existing session without incrementing the count again.
+    if (eventType === 'page_view' && sessionId && eventData.sessionStart === true) {
       await connection.query(
-        `INSERT INTO portfolio_visitors (session_id, language_selected, device_type, last_visit)
-         VALUES (?, ?, ?, NOW())
+        `INSERT INTO portfolio_visitors (session_id, language_selected, device_type, last_visit, visit_count)
+         VALUES (?, ?, ?, NOW(), 1)
          ON DUPLICATE KEY UPDATE
            last_visit = NOW(),
-           language_selected = COALESCE(?, language_selected),
-           visit_count = visit_count + 1`,
-        [sessionId, language, deviceType, language]
+           language_selected = COALESCE(VALUES(language_selected), language_selected),
+           device_type = VALUES(device_type)`,
+        [sessionId, language || null, deviceType]
+      );
+    }
+
+    // Language selection is informational and must not create or increment a visit.
+    if (eventType === 'first_visit' && sessionId && language) {
+      await connection.query(
+        'UPDATE portfolio_visitors SET language_selected = ?, last_visit = NOW() WHERE session_id = ?',
+        [language, sessionId]
       );
     }
 
@@ -133,6 +145,10 @@ export async function POST(request: NextRequest) {
 
 // GET endpoint to retrieve analytics data
 export async function GET(request: NextRequest) {
+  if (!isAuthorizedSpecialRequest(request)) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   let connection;
   try {
     const { searchParams } = new URL(request.url);
@@ -147,7 +163,7 @@ export async function GET(request: NextRequest) {
       const [rows]: any = await connection.query(`
         SELECT 
           (SELECT COUNT(*) FROM portfolio_visitors) as total_visitors,
-          (SELECT COUNT(*) FROM portfolio_events WHERE created_at > DATE_SUB(NOW(), INTERVAL 1 DAY)) as today_visits,
+          (SELECT COUNT(*) FROM portfolio_visitors WHERE DATE(first_visit) = CURDATE()) as today_visits,
           (SELECT COUNT(*) FROM portfolio_events WHERE event_type = 'cv_download') as cv_downloads,
           (SELECT COUNT(*) FROM portfolio_events WHERE event_type = 'project_view') as project_views,
           (SELECT COUNT(*) FROM portfolio_events WHERE event_type = 'contact_submit') as contact_submits

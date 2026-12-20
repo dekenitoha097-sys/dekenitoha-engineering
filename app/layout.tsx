@@ -5,6 +5,7 @@ import "./globals.css";
 import { I18nProvider } from "@/lib/i18n";
 import { languages, type Locale } from "@/lib/i18n/translations";
 import FirstVisitLanguageGate from "@/components/FirstVisitLanguageGate";
+import VisitTracker from "@/components/VisitTracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,6 +50,7 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${caveat.variable}  antialiased`}
       >
         <I18nProvider defaultLocale={defaultLocale}>
+          <VisitTracker />
           <FirstVisitLanguageGate hasLocaleChoice={hasLocaleChoice}>
             {children}
           </FirstVisitLanguageGate>

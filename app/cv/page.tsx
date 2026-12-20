@@ -1,142 +1,70 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Header from "@/components/Header";
 import { useTranslation } from "@/lib/i18n";
 import type { TranslationKey } from "@/lib/i18n/translations";
-import { Download, Printer, MapPin, Mail, Phone, Github, Linkedin, Globe } from "lucide-react";
-import { trackCvDownload, trackCvPrint, trackGithubVisit } from "@/lib/analytics";
-import Image from "next/image";
+import { Download, Printer, MapPin, Mail, Phone, Github, Linkedin, Globe, Shield } from "lucide-react";
 import TryHackMeLogo from "@/components/TryHackMeLogo";
-import {
-  cvExperiencesByCategory,
-  cvProjectsByCategory,
-  cvSkillsByCategory,
-  cvHeaderByCategory,
-  cvProfileByCategory,
-  cvSoftSkillsByCategory,
-  cvInterestsByCategory,
-  type CvCategory,
-  type CvSkillGroupKey,
-  type LocalizedList,
-  type LocalizedText,
-} from "./cv-data";
+import { trackCvDownload, trackCvPrint, trackGithubVisit } from "@/lib/analytics";
+import { defaultCvContent, type CvContent, type CvSkillGroupKey, type LocalizedList, type LocalizedText } from "./cv-data";
 import "./cv-page.css";
 
-// =============================================
-// 📋 DONNÉES DU CV — Modifie ici facilement !
-// =============================================
-
-// 🧑 Infos personnelles
-const personalInfo = {
-  photo: "/image.png",
-  portfolio: "https://dekenitoha-engineering.vercel.app/",
-  github: "https://github.com/dekenitoha097-sys/",
-  linkedin: "https://www.linkedin.com/in/toha-dekeni",
-  tryhackme: "https://tryhackme.com/p/dekenitoha097",
-};
-
-// 💼 Experiences — Voir app/cv/cv-data.ts
- 
-
-// 🎓 Formations — Ajoute ou supprime des objets dans cette liste
-const educations = [
-  {
-    periodKey: "cv.education.1.period",
-    degreeKey: "cv.education.1.degree",
-    schoolKey: "cv.education.1.school",
-    descKey: "cv.education.1.desc",
-  },
-  {
-    periodKey: "cv.education.2.period",
-    degreeKey: "cv.education.2.degree",
-    schoolKey: "cv.education.2.school",
-    descKey: "cv.education.2.desc",
-  },
-  {
-    periodKey: "cv.education.3.period",
-    degreeKey: "cv.education.3.degree",
-    schoolKey: "cv.education.3.school",
-    descKey: "cv.education.3.desc",
-  },
-];
-
-// 🌐 Langues — Ajoute des clés de traduction ici
-const spokenLanguages = [
-  "cv.languages.fr",
-  "cv.languages.en",
-];
-
-const skillGroupOrder: CvSkillGroupKey[] = ["languages", "frameworks", "databases", "api", "systems", "tools", "devtools", "other", "ai"];
-
-// =============================================
+const skillOrder: CvSkillGroupKey[] = ["other", "tools", "languages", "frameworks", "databases", "api", "systems", "devtools", "ai"];
 
 export default function CVPage() {
   const { t, locale } = useTranslation();
   const cvRef = useRef<HTMLDivElement>(null);
-  const activeCategory: CvCategory = "general";
+  const [cv, setCv] = useState<CvContent>(defaultCvContent);
+  const [documentReady, setDocumentReady] = useState(false);
+  const isFrench = locale === "fr";
+  const text = (value: LocalizedText) => value[locale];
+  const list = (value: LocalizedList) => value[locale];
 
-  const isFr = locale === "fr";
-  const getText = (text: LocalizedText) => (isFr ? text.fr : text.en);
-  const getList = (list: LocalizedList) => (isFr ? list.fr : list.en);
-
-  const experiences = cvExperiencesByCategory[activeCategory];
-  const projects = cvProjectsByCategory[activeCategory];
-  const skills = cvSkillsByCategory[activeCategory];
-  const visibleSkillGroups = skillGroupOrder.filter((key) => skills[key]?.length > 0);
-  const headerOverride = cvHeaderByCategory[activeCategory];
-  const profileOverride = cvProfileByCategory[activeCategory];
-  const softSkillsOverride = cvSoftSkillsByCategory[activeCategory];
-  const interestsOverride = cvInterestsByCategory[activeCategory];
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/cv/content", { cache: "no-store" })
+      .then((response) => response.json())
+      .then((data) => {
+        if (!cancelled && data?.content) setCv(data.content as CvContent);
+      })
+      .catch((error) => console.error("Could not load saved CV content:", error))
+      .finally(() => {
+        if (!cancelled) setDocumentReady(true);
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   const handleDownloadPDF = async () => {
     if (!cvRef.current) return;
-
-    // Track CV download
     trackCvDownload();
 
-    // Extraire les règles @media print et les appliquer temporairement à l'écran
-    const printRules: string[] = [];
-    for (const sheet of Array.from(document.styleSheets)) {
-      try {
-        for (const rule of Array.from(sheet.cssRules)) {
-          if (rule instanceof CSSMediaRule && rule.conditionText === "print") {
-            for (const innerRule of Array.from(rule.cssRules)) {
-              printRules.push(innerRule.cssText);
-            }
-          }
-        }
-      } catch {
-        // Ignore cross-origin stylesheet errors
-      }
+    // Mobile browsers paginate a native print layout more reliably than a
+    // long html2canvas render, which can crop or rearrange text on phones.
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      window.print();
+      return;
     }
 
-    const tempStyle = document.createElement("style");
-    tempStyle.textContent = printRules.join("\n");
-    document.head.appendChild(tempStyle);
-
-    // Forcer le fond blanc sur le document CV
-    const prevBg = cvRef.current.style.background;
-    cvRef.current.style.background = "white";
-
-    // Attendre le rendu
-    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-    const html2pdf = (await import("html2pdf.js")).default;
-    await html2pdf()
-      .set({
-        margin: 0,
-        filename: "CV_DEKENI_Toha.pdf",
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
-      })
-      .from(cvRef.current)
-      .save();
-
-    // Nettoyer les styles temporaires
-    document.head.removeChild(tempStyle);
-    cvRef.current.style.background = prevBg;
+    const documentElement = cvRef.current;
+    documentElement.classList.add("cv-document-exporting");
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    try {
+      const html2pdf = (await import("html2pdf.js")).default;
+      const safeName = cv.header.name.trim().replace(/[^a-z0-9_-]+/gi, "_") || "DEKENI_Toha";
+      await html2pdf()
+        .set({
+          margin: 0,
+          filename: `CV_${safeName}.pdf`,
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 1100 },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        })
+        .from(documentElement)
+        .save();
+    } finally {
+      documentElement.classList.remove("cv-document-exporting");
+    }
   };
 
   const handlePrint = () => {
@@ -144,257 +72,171 @@ export default function CVPage() {
     window.print();
   };
 
+  const contactItems = [
+    { label: isFrench ? "Téléphone" : "Phone", value: cv.header.phone, href: cv.header.phone ? `tel:${cv.header.phone.replace(/\s/g, "")}` : "", Icon: Phone },
+    { label: "Email", value: cv.header.email, href: cv.header.email ? `mailto:${cv.header.email}` : "", Icon: Mail },
+    { label: isFrench ? "Localisation" : "Location", value: text(cv.header.location), href: "", Icon: MapPin },
+    { label: "Portfolio", value: cv.header.portfolio, href: cv.header.portfolio, Icon: Globe },
+    { label: "LinkedIn", value: cv.header.linkedin, href: cv.header.linkedin, Icon: Linkedin },
+    { label: "GitHub", value: cv.header.github, href: cv.header.github, Icon: Github },
+  ].filter((item) => item.value.trim());
+
   return (
-    <main className="portfolio-page">
+    <main className="portfolio-page cv-page">
       <div className="hero-shell">
         <Header />
-
-        {/* Header actions */}
         <section className="cv-hero">
           <div className="cv-hero-container">
-            <span className="eyebrow">{t("cv.eyebrow" as TranslationKey)}</span>
-            <h1 className="cv-hero-title">
-              {t("cv.title" as TranslationKey)}{" "}
-              <span className="cv-hero-highlight">
-                {t("cv.titleHighlight" as TranslationKey)}
-              </span>
-            </h1>
-            <div className="cv-actions">
-              <button onClick={handleDownloadPDF} className="btn btn-primary cv-btn">
-                <Download size={18} />
-                {t("cv.download" as TranslationKey)}
-              </button>
-              <button onClick={handlePrint} className="btn btn-ghost cv-btn">
-                <Printer size={18} />
-                {t("cv.print" as TranslationKey)}
-              </button>
+            <div className="cv-hero-copy">
+              <span className="eyebrow">{t("cv.eyebrow" as TranslationKey)}</span>
+              <h1 className="cv-hero-title">
+                {t("cv.title" as TranslationKey)} <span className="cv-hero-highlight">{t("cv.titleHighlight" as TranslationKey)}</span>
+              </h1>
+              <div className="cv-actions">
+                <button onClick={handleDownloadPDF} className="btn btn-primary cv-btn" disabled={!documentReady}>
+                  <Download size={18} />{t("cv.download" as TranslationKey)}
+                </button>
+                <button onClick={handlePrint} className="btn btn-ghost cv-btn" disabled={!documentReady}>
+                  <Printer size={18} />{t("cv.print" as TranslationKey)}
+                </button>
+              </div>
+              <p className="cv-mobile-download-hint">
+                {isFrench ? "Sur téléphone, choisis « Enregistrer en PDF » dans le menu d’impression." : "On mobile, choose “Save as PDF” in the print menu."}
+              </p>
+            </div>
+            <div className="cv-hero-portrait-wrap">
+              <img
+                className="cv-hero-portrait"
+                src="/image copy.png"
+                alt={locale === "fr" ? "Portrait de Toha DEKENI" : "Portrait of Toha DEKENI"}
+                fetchPriority="high"
+              />
+              <span className="cv-hero-portrait-glow" aria-hidden="true" />
             </div>
           </div>
         </section>
 
-        {/* CV Document */}
         <div className="cv-document" ref={cvRef}>
-          {/* CV Header */}
-          <header className="cv-doc-header">
-            <div className="cv-photo">
-              <Image
-                src={personalInfo.photo}
-                alt={t("cv.name" as TranslationKey)}
-                width={180}
-                height={200}
-                className="cv-photo-img"
-              />
-            </div>
-            <div className="cv-identity">
-              <h2 className="cv-name">
-                {headerOverride.name ?? t("cv.name" as TranslationKey)}
-              </h2>
-              <p className="cv-role">
-                {headerOverride.role ? getText(headerOverride.role) : t("cv.role" as TranslationKey)}
-              </p>
-            </div>
-            <div className="cv-contact-info">
-              <span className="cv-contact-item">
-                <MapPin size={14} />
-                {headerOverride.location ? getText(headerOverride.location) : t("cv.location" as TranslationKey)}
-              </span>
-              <span className="cv-contact-item">
-                <Mail size={14} />
-                {headerOverride.email ?? t("cv.email" as TranslationKey)}
-              </span>
-              <span className="cv-contact-item">
-                <Phone size={14} />
-                {headerOverride.phone ?? t("cv.phone" as TranslationKey)}
-              </span>
-              <span className="cv-contact-item">
-                <Globe size={14} />
-                {headerOverride.portfolio ?? personalInfo.portfolio}
-              </span>
-              <span className="cv-contact-item">
-                <Github size={14} />
-                <a href={headerOverride.github ?? personalInfo.github} target="_blank" rel="noopener noreferrer" onClick={trackGithubVisit}>
-                  {headerOverride.github ?? personalInfo.github}
-                </a>
-              </span>
-              <span className="cv-contact-item">
-                <Linkedin size={14} />
-                {headerOverride.linkedin ?? personalInfo.linkedin}
-              </span>
-              <span className="cv-contact-item">
-                <TryHackMeLogo width={30} height={18} />
-                <a href={headerOverride.tryhackme ?? personalInfo.tryhackme} target="_blank" rel="noopener noreferrer">
-                  TryHackMe
-                </a>
-              </span>
-            </div>
-          </header>
-
-          <div className="cv-doc-body">
-            {/* Left Column */}
-            <div className="cv-main">
-              {/* Profile */}
-              <section className="cv-section">
-                <h3 className="cv-section-title">
-                  {t("cv.profile.title" as TranslationKey)}
-                </h3>
-                <p className="cv-profile-text">
-                  {profileOverride ? getText(profileOverride) : t("cv.profile.text" as TranslationKey)}
-                </p>
-              </section>
-
-              {/* Experience */}
-              <section className="cv-section">
-                <h3 className="cv-section-title">
-                  {t("cv.experience.title" as TranslationKey)}
-                </h3>
-                {experiences.map((exp, i) => (
-                  <div key={i} className="cv-entry">
-                    <div className="cv-entry-header">
-                      <div>
-                        <h4 className="cv-entry-title">
-                          {getText(exp.role)}
-                        </h4>
-                        <span className="cv-entry-org">
-                          {getText(exp.company)}
-                        </span>
-                      </div>
-                      <span className="cv-entry-period">
-                        {getText(exp.period)}
-                      </span>
-                    </div>
-                    <ul className="cv-entry-tasks">
-                      {getList(exp.tasks).map((task, idx) => (
-                        <li key={idx}>{task}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </section>
-
-              {/* Projects */}
-              {projects.length > 0 && (
-                <section className="cv-section">
-                  <h3 className="cv-section-title">
-                    {t("cv.projects.title" as TranslationKey)}
-                  </h3>
-                  {projects.map((project, i) => (
-                    <div key={`${project.title.en}-${i}`} className="cv-entry cv-project-entry">
-                      <div className="cv-entry-header">
-                        <div>
-                          <h4 className="cv-entry-title">
-                            {getText(project.title)}
-                          </h4>
-                        </div>
-                      </div>
-                      <p className="cv-entry-desc">
-                        {getText(project.description)}
-                      </p>
-                      <div className="cv-project-techs">
-                        {project.techs.map((tech) => (
-                          <span key={tech} className="cv-project-tech">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </section>
+          <aside className="cv-sidebar">
+            {cv.header.photo.trim() && (
+              <img className="cv-photo" src={cv.header.photo} alt={cv.header.name} />
+            )}
+            <section className="cv-sidebar-section cv-contact-section">
+              <h2 className="cv-sidebar-title">{isFrench ? "Contact" : "Contact"}</h2>
+              {contactItems.map(({ label, value, href, Icon }) => (
+                <div className="cv-contact-item" key={label}>
+                  <Icon size={13} aria-hidden="true" />
+                  {href ? (
+                    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noopener noreferrer" : undefined} onClick={label === "GitHub" ? trackGithubVisit : undefined}>
+                      <span className="cv-contact-label">{label}</span>{value}
+                    </a>
+                  ) : <span><span className="cv-contact-label">{label}</span>{value}</span>}
+                </div>
+              ))}
+              {cv.header.tryhackme.trim() && (
+                <div className="cv-contact-item">
+                  <Shield size={13} aria-hidden="true" />
+                  <a href={cv.header.tryhackme} target="_blank" rel="noopener noreferrer">
+                    <span className="cv-contact-label">TryHackMe</span>{cv.header.tryhackme.replace(/^https?:\/\//, "")}
+                  </a>
+                </div>
               )}
+            </section>
 
-              {/* Education */}
-              <section className="cv-section">
-                <h3 className="cv-section-title">
-                  {t("cv.education.title" as TranslationKey)}
-                </h3>
-                {educations.map((edu, i) => (
-                  <div key={i} className="cv-entry">
-                    <div className="cv-entry-header">
-                      <div>
-                        <h4 className="cv-entry-title">
-                          {t(edu.degreeKey as TranslationKey)}
-                        </h4>
-                        <span className="cv-entry-org">
-                          {t(edu.schoolKey as TranslationKey)}
-                        </span>
+            <section className="cv-sidebar-section">
+              <h2 className="cv-sidebar-title">{text(cv.sectionTitles.skills)}</h2>
+              {skillOrder.map((key) => cv.skills[key].length > 0 && (
+                <div className="cv-skill-group" key={key}>
+                  <h3 className="cv-skill-group-title">{text(cv.skillLabels[key])}</h3>
+                  <p className="cv-sidebar-list">{cv.skills[key].join(", ")}</p>
+                </div>
+              ))}
+            </section>
+
+            {list(cv.softSkills).length > 0 && (
+              <section className="cv-sidebar-section">
+                <h2 className="cv-sidebar-title">{text(cv.sectionTitles.softSkills)}</h2>
+                <ul className="cv-compact-list">{list(cv.softSkills).map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
+              </section>
+            )}
+            {list(cv.languages).length > 0 && (
+              <section className="cv-sidebar-section">
+                <h2 className="cv-sidebar-title">{text(cv.sectionTitles.languages)}</h2>
+                <ul className="cv-compact-list">{list(cv.languages).map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
+              </section>
+            )}
+            {list(cv.interests).length > 0 && (
+              <section className="cv-sidebar-section">
+                <h2 className="cv-sidebar-title">{text(cv.sectionTitles.interests)}</h2>
+                <ul className="cv-compact-list">{list(cv.interests).map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul>
+              </section>
+            )}
+          </aside>
+
+          <div className="cv-main">
+            <header className="cv-doc-header">
+              <h1 className="cv-name">{cv.header.name}</h1>
+              <p className="cv-role">{text(cv.header.role)}</p>
+              <div className="cv-header-rule" />
+            </header>
+
+            {text(cv.profile).trim() && (
+              <section className="cv-main-section">
+                <h2 className="cv-section-title">{text(cv.sectionTitles.profile)}</h2>
+                <p className="cv-profile-text">{text(cv.profile)}</p>
+              </section>
+            )}
+
+            {cv.education.length > 0 && (
+              <section className="cv-main-section">
+                <h2 className="cv-section-title">{text(cv.sectionTitles.education)}</h2>
+                {cv.education.map((item, index) => (
+                  <article className="cv-entry" key={`${item.degree.fr}-${index}`}>
+                    <div className="cv-entry-heading">
+                      <div className="cv-entry-school">
+                        <h3 className="cv-entry-title">{text(item.degree)}</h3>
+                        <p className="cv-entry-org">{text(item.school)} · {text(item.location)}</p>
                       </div>
-                      <span className="cv-entry-period">
-                        {t(edu.periodKey as TranslationKey)}
-                      </span>
+                      <span className="cv-entry-period">{text(item.period)}</span>
                     </div>
-                    <p className="cv-entry-desc">
-                      {t(edu.descKey as TranslationKey)}
-                    </p>
-                  </div>
+                    {text(item.description).trim() && <p className="cv-entry-desc">{text(item.description)}</p>}
+                    {list(item.subjects).length > 0 && <p className="cv-detail-line"><strong>{isFrench ? "Matières :" : "Subjects:"}</strong> {list(item.subjects).join(" · ")}</p>}
+                    {list(item.achievements).length > 0 && <ul className="cv-entry-list">{list(item.achievements).map((detail, detailIndex) => <li key={`${detail}-${detailIndex}`}>{detail}</li>)}</ul>}
+                  </article>
                 ))}
               </section>
-            </div>
+            )}
 
-            {/* Right Column */}
-            <aside className="cv-sidebar">
-              {/* Technical Skills */}
-              <section className="cv-section">
-                <h3 className="cv-section-title">
-                  {t("cv.skills.title" as TranslationKey)}
-                </h3>
-                {visibleSkillGroups.map((key) => (
-                  <div key={key} className="cv-skill-group">
-                    <h4 className="cv-skill-group-title">
-                      {t(`cv.skills.${key}` as TranslationKey)}
-                    </h4>
-                    <div className="cv-skill-tags">
-                      {skills[key].map((tech) => (
-                        <span key={tech} className="cv-skill-tag">
-                          {tech}
-                        </span>
-                      ))}
+            {cv.experiences.length > 0 && (
+              <section className="cv-main-section">
+                <h2 className="cv-section-title">{text(cv.sectionTitles.experience)}</h2>
+                {cv.experiences.map((item, index) => (
+                  <article className="cv-entry" key={`${item.role.fr}-${index}`}>
+                    <div className="cv-entry-heading">
+                      <div className="cv-entry-school">
+                        <h3 className="cv-entry-title">{text(item.role)}</h3>
+                        <p className="cv-entry-org">{text(item.company)}</p>
+                      </div>
+                      <span className="cv-entry-period">{text(item.period)}</span>
                     </div>
-                  </div>
+                    <ul className="cv-entry-list">{list(item.tasks).map((task, taskIndex) => <li key={`${task}-${taskIndex}`}>{task}</li>)}</ul>
+                  </article>
                 ))}
               </section>
+            )}
 
-              {/* Soft Skills */}
-              <section className="cv-section">
-                <h3 className="cv-section-title">
-                  {t("cv.softskills.title" as TranslationKey)}
-                </h3>
-                <div className="cv-softskills-list">
-                  {(softSkillsOverride ? getList(softSkillsOverride) : t("cv.softskills.list" as TranslationKey).split("|"))
-                    .map((skill, idx) => (
-                      <div key={idx} className="cv-softskill-item">
-                        <span className="cv-softskill-bullet">•</span>
-                        <span>{skill}</span>
-                      </div>
-                    ))}
-                </div>
+            {cv.projects.length > 0 && (
+              <section className="cv-main-section">
+                <h2 className="cv-section-title">{text(cv.sectionTitles.projects)}</h2>
+                {cv.projects.map((item, index) => (
+                  <article className="cv-entry cv-project-entry" key={`${item.title.fr}-${index}`}>
+                    <h3 className="cv-entry-title">{text(item.title)}</h3>
+                    <p className="cv-entry-desc">{text(item.description)}</p>
+                    {item.techs.length > 0 && <p className="cv-detail-line"><strong>{isFrench ? "Outils :" : "Tools:"}</strong> {item.techs.join(" · ")}</p>}
+                  </article>
+                ))}
               </section>
-
-              {/* Languages */}
-              <section className="cv-section">
-                <h3 className="cv-section-title">
-                  {t("cv.languages.title" as TranslationKey)}
-                </h3>
-                <ul className="cv-lang-list">
-                  {spokenLanguages.map((langKey) => (
-                    <li key={langKey}>{t(langKey as TranslationKey)}</li>
-                  ))}
-                </ul>
-              </section>
-
-              {/* Interests */}
-              <section className="cv-section">
-                <h3 className="cv-section-title">
-                  {t("cv.interests.title" as TranslationKey)}
-                </h3>
-                <div className="cv-interest-tags">
-                  {(interestsOverride ? getList(interestsOverride) : t("cv.interests.list" as TranslationKey).split("|"))
-                    .map((interest, idx) => (
-                      <span key={idx} className="cv-interest-tag">
-                        {interest}
-                      </span>
-                    ))}
-                </div>
-              </section>
-            </aside>
+            )}
           </div>
         </div>
       </div>

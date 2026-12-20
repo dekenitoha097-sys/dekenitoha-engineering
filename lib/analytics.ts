@@ -2,17 +2,25 @@
 // Usage: import { trackEvent } from '@/lib/analytics';
 
 const ANALYTICS_API = '/api/analytics/track';
+const SESSION_ID_KEY = 'portfolio_session_id';
+const SESSION_STARTED_KEY = 'portfolio_session_started';
+let fallbackSessionId: string | null = null;
 
 // Generate or get session ID
 function getSessionId(): string {
   if (typeof window === 'undefined') return '';
-  
-  let sessionId = sessionStorage.getItem('portfolio_session_id');
-  if (!sessionId) {
-    sessionId = `session_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`;
-    sessionStorage.setItem('portfolio_session_id', sessionId);
+
+  try {
+    let sessionId = window.sessionStorage.getItem(SESSION_ID_KEY);
+    if (!sessionId) {
+      sessionId = `session_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`;
+      window.sessionStorage.setItem(SESSION_ID_KEY, sessionId);
+    }
+    return sessionId;
+  } catch {
+    fallbackSessionId ??= `session_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`;
+    return fallbackSessionId;
   }
-  return sessionId;
 }
 
 interface EventData {
@@ -28,11 +36,10 @@ interface TrackOptions {
 export async function trackEvent(
   eventType: string, 
   options: TrackOptions = {}
-): Promise<void> {
+): Promise<boolean> {
   try {
     const sessionId = getSessionId();
-    
-    await fetch(ANALYTICS_API, {
+    const response = await fetch(ANALYTICS_API, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -46,9 +53,38 @@ export async function trackEvent(
       // Don't wait for response to avoid blocking
       keepalive: true
     });
+    return response.ok;
   } catch (error) {
     // Silently fail - analytics should not break the app
     console.error('Analytics tracking failed:', error);
+    return false;
+  }
+}
+
+export async function trackPageView(path: string): Promise<void> {
+  if (typeof window === 'undefined') return;
+
+  let sessionStarted = false;
+  try {
+    sessionStarted = window.sessionStorage.getItem(SESSION_STARTED_KEY) === '1';
+  } catch {
+    // Continue with a session start when browser storage is unavailable.
+  }
+
+  const language = document.cookie.match(/(?:^|;\s*)portfolio_locale=(fr|en)(?:;|$)/)?.[1]
+    || document.documentElement.lang
+    || 'fr';
+  const sent = await trackEvent('page_view', {
+    language,
+    eventData: { path, sessionStart: !sessionStarted },
+  });
+
+  if (sent && !sessionStarted) {
+    try {
+      window.sessionStorage.setItem(SESSION_STARTED_KEY, '1');
+    } catch {
+      // The in-memory session ID still prevents repeated visitor rows this page load.
+    }
   }
 }
 

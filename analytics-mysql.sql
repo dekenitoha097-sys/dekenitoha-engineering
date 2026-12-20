@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS portfolio_events (
     INDEX idx_events_created (created_at)
 );
 
--- Table for unique visitors (tracked by session/IP)
+-- One row per browser session. visit_count records visits for that session.
 CREATE TABLE IF NOT EXISTS portfolio_visitors (
     id INT AUTO_INCREMENT PRIMARY KEY,
     session_id VARCHAR(100) UNIQUE NOT NULL,
@@ -43,7 +43,8 @@ CREATE TABLE IF NOT EXISTS portfolio_actions (
 -- =============================================
 -- Event Types:
 -- =============================================
--- first_visit - When user selects language for first time
+-- page_view - A page was opened; sessionStart marks the first page in a session
+-- first_visit - The visitor selected a language
 -- cv_download - When user downloads CV
 -- cv_print - When user prints CV
 -- certificate_view - When user views a certificate

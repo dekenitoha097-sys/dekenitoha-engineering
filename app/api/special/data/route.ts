@@ -1,24 +1,18 @@
 import { NextResponse } from 'next/server';
-import mysql from 'mysql2/promise';
+import { mysqlPool } from '@/lib/mysql';
+import { isAuthorizedSpecialRequest } from '@/lib/special-auth';
 
 export const dynamic = 'force-dynamic';
 
-// Use database credentials from .env
-const pool = mysql.createPool({
-  host: process.env.DATABASE_HOST || 'localhost',
-  user: process.env.DATABASE_USER || 'root',
-  password: process.env.DATABASE_PASSWORD || '',
-  database: process.env.DATABASE_NAME || 'portfolio_analytics',
-  waitForConnections: true,
-  connectionLimit: 10,
-  queueLimit: 0
-});
+export async function GET(request: Request) {
+  if (!isAuthorizedSpecialRequest(request)) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
 
-export async function GET() {
   let connection;
   
   try {
-    connection = await pool.getConnection();
+    connection = await mysqlPool.getConnection();
     
     // Test connection
     await connection.ping();
@@ -101,7 +95,7 @@ export async function GET() {
     return NextResponse.json({
       success: false,
       error: 'Database not connected',
-      message: 'Please set up your MySQL database with these environment variables:\nDB_HOST, DB_USER, DB_PASSWORD, DB_NAME\n\nOr create the database and tables using analytics-mysql.sql',
+      message: 'Configure DATABASE_HOST, DATABASE_USER, DATABASE_PASSWORD, and DATABASE_NAME, then create the tables using analytics-mysql.sql.',
       data: null
     });
   }
